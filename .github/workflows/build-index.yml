@@ -1,0 +1,51 @@
+name: Build Topic Listing
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'topics/*.html'
+      - '.github/workflows/build-index.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  generate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan topics folder and generate pages.json
+        run: |
+          python3 -c '
+          import os, json, re
+
+          items = []
+          folder = "topics"
+          for fname in sorted(os.listdir(folder)):
+              if fname.endswith(".html"):
+                  path = os.path.join(folder, fname)
+                  with open(path, "r", encoding="utf-8") as f:
+                      html = f.read()
+                  title_m = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
+                  desc_m = re.search(r"<meta\s+name=[\"'\'']description[\"'\'']\s+content=[\"'\''](.*?)[\"'\'']", html, re.I)
+                  cat_m = re.search(r"<meta\s+name=[\"'\'']category[\"'\'']\s+content=[\"'\''](.*?)[\"'\'']", html, re.I)
+                  items.append({
+                      "file": f"{folder}/{fname}",
+                      "title": title_m.group(1).strip() if title_m else fname,
+                      "description": desc_m.group(1).strip() if desc_m else "",
+                      "category": cat_m.group(1).strip() if cat_m else "Interactive Module"
+                  })
+
+          with open(f"{folder}/pages.json", "w", encoding="utf-8") as out:
+              json.dump(items, out, indent=2)
+          '
+
+      - name: Commit updated pages.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add topics/pages.json
+          git diff --staged --quiet || git commit -m "Update topics/pages.json listing"
+          git push

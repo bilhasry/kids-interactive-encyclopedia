@@ -1,1077 +1,1102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MathSprout: Interactive 1–10 Times Table Adventure</title>
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka for friendly, bouncy kid typography + Nunito for clear numbers -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Times Table Adventure (1–10) | WonderPedia</title>
+  <meta name="description" content="Interactive 1x1 to 10x10 multiplication grid, visual array builder, skip-counting explorer, and star quiz challenge." />
+  <meta name="category" content="Math & Logic" />
+
+  <!-- Unified WonderPedia Typography: Plus Jakarta Sans + Atkinson Hyperlegible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    /* Custom Typography & Playful Animations */
+    :root {
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EDE6;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --accent-cobalt: #1D4ED8;
+      --accent-cobalt-dark: #1E3A8A;
+      --accent-cobalt-soft: #EFF6FF;
+      --accent-amber: #B45309;
+      --accent-amber-soft: #FEF3C7;
+      --accent-teal: #0F766E;
+      --accent-teal-soft: #CCFBF1;
+      --accent-rose: #BE123C;
+      --accent-rose-soft: #FFE4E6;
+      --border-subtle: #D6D1C7;
+      --border-strong: #111827;
+      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+      --scale: 1;
+    }
+
+    html.large-text {
+      --scale: 1.15;
+    }
+
+    html.high-contrast {
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --text-primary: #000000;
+      --text-secondary: #111827;
+      --accent-cobalt: #0033CC;
+      --accent-cobalt-dark: #001F80;
+      --accent-amber: #7C2D12;
+      --accent-teal: #064E3B;
+      --border-subtle: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Fredoka', sans-serif;
-      background-color: #F0F9FF;
-      background-image: 
-        radial-gradient(#BAE6FD 2px, transparent 2px),
-        radial-gradient(#E0F2FE 2px, #F0F9FF 2px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: calc(17px * var(--scale));
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .font-number {
-      font-family: 'Nunito', sans-serif;
+    :focus-visible {
+      outline: 3px solid var(--accent-cobalt);
+      outline-offset: 3px;
     }
 
-    /* Tactile 3D Button Styling */
-    .btn-3d {
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
-    }
-    .btn-3d:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 rgba(0,0,0,0.18) !important;
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* Pop-in animation for visual array items */
+    /* ================= UNIFIED HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(1.25rem * var(--scale));
+      min-height: 48px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-cobalt);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(0.92rem * var(--scale));
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--accent-cobalt);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill[aria-pressed="true"],
+    .btn-pill.active {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+
+    /* ================= MODULE HERO BANNER ================= */
+    .module-banner {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-canvas) 100%);
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: calc(0.9rem * var(--scale));
+      font-weight: 700;
+      color: var(--accent-cobalt);
+      text-decoration: none;
+      margin-bottom: 12px;
+      min-height: 48px;
+    }
+
+    .banner-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1.5px solid var(--accent-amber);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(0.8rem * var(--scale));
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: calc(2rem * var(--scale));
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .banner-sub {
+      color: var(--text-secondary);
+      max-width: 62ch;
+      margin-top: 6px;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 6px;
+      border-radius: 999px;
+      border: 2px solid var(--border-subtle);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(0.95rem * var(--scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-cobalt);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= MAIN WORKSPACE ================= */
+    main {
+      flex: 1;
+      padding: 28px 0 56px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: calc(1.2rem * var(--scale));
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Quick Table Filter Strip */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(0.95rem * var(--scale));
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    /* 10x10 Multiplication Matrix */
+    .matrix-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(44px, 1fr));
+      gap: 4px;
+      min-width: 500px;
+    }
+
+    .grid-header-cell {
+      height: 46px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .grid-header-cell.highlight-axis {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .cell-btn {
+      height: 48px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(0.98rem * var(--scale));
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .cell-btn:hover {
+      border-color: var(--accent-cobalt);
+      transform: scale(1.04);
+    }
+
+    .cell-btn.in-crosshair {
+      background: var(--accent-cobalt-soft);
+      border-color: var(--accent-cobalt);
+    }
+
+    .cell-btn.is-selected {
+      background: var(--accent-cobalt);
+      border-color: var(--accent-cobalt-dark);
+      color: #FFFFFF;
+      font-weight: 800;
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .cell-btn.dimmed {
+      opacity: 0.35;
+    }
+
+    /* Visual Array Graphic Builder */
+    .equation-hero {
+      background: var(--accent-cobalt-soft);
+      border: 2px solid var(--accent-cobalt);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .equation-big {
+      font-family: var(--font-display);
+      font-size: calc(2.1rem * var(--scale));
+      font-weight: 800;
+      color: var(--accent-cobalt-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .equation-words {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .shape-picker {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .shape-btn {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .shape-btn.active {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .array-stage {
+      background: var(--bg-canvas);
+      border: 2px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .array-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      animation: popIn 0.22s ease backwards;
+    }
+
+    .row-tag {
+      font-family: var(--font-display);
+      font-size: calc(0.8rem * var(--scale));
+      font-weight: 800;
+      color: var(--text-secondary);
+      min-width: 58px;
+    }
+
     @keyframes popIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.2) rotate(-15deg);
-      }
-      70% {
-        opacity: 1;
-        transform: scale(1.18) rotate(5deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
+      from { opacity: 0; transform: translateY(6px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .animate-pop-in {
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    .mascot-tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--accent-teal-soft);
+      border: 2px solid var(--accent-teal);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
     }
 
-    /* Gentle Floating Mascot Animation */
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
-    }
-    .animate-float {
-      animation: floaty 3s ease-in-out infinite;
+    .skip-strip {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--border-subtle);
     }
 
-    /* Excited Jump for Mascot */
-    @keyframes happyJump {
-      0%, 100% { transform: translateY(0) scale(1, 1); }
-      25% { transform: translateY(-16px) scale(0.95, 1.08); }
-      50% { transform: translateY(0) scale(1.08, 0.92); }
-      75% { transform: translateY(-8px) scale(0.98, 1.04); }
-    }
-    .animate-jump {
-      animation: happyJump 0.65s ease-in-out;
+    .skip-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
-    /* Shake for wrong answer in quiz */
-    @keyframes gentleWobble {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px) rotate(-2deg); }
-      40% { transform: translateX(8px) rotate(2deg); }
-      60% { transform: translateX(-6px) rotate(-1deg); }
-      80% { transform: translateX(6px) rotate(1deg); }
-    }
-    .animate-wobble {
-      animation: gentleWobble 0.45s ease-in-out;
+    .skip-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-subtle);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(0.9rem * var(--scale));
     }
 
-    /* Custom Scrollbar for small screens */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    .skip-pill.target {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #FFFFFF;
     }
-    ::-webkit-scrollbar-track {
-      background: #E0F2FE;
-      border-radius: 999px;
+
+    /* ================= QUIZ MODE ================= */
+    .quiz-panel {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #38BDF8;
-      border-radius: 999px;
+
+    .quiz-panel.active {
+      display: block;
+    }
+
+    .quiz-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .quiz-choice {
+      min-height: 60px;
+      border-radius: 14px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: calc(1.4rem * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quiz-choice:hover {
+      border-color: var(--accent-cobalt);
+      background: var(--accent-cobalt-soft);
+    }
+
+    .quiz-choice.correct {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .quiz-choice.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* ================= UNIFIED FOOTER ================= */
+    .site-footer {
+      background: var(--text-primary);
+      color: #F9FAFB;
+      padding: 40px 0 28px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-meta {
+      font-size: calc(0.88rem * var(--scale));
+      color: #D1D5DB;
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 flex flex-col">
+<body>
 
-  <!-- Confetti Canvas Overlay -->
-  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
-
-  <!-- Top Navigation & Header -->
-  <header class="bg-white/95 backdrop-blur-md border-b-4 border-sky-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      
-      <!-- Brand Logo -->
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md border-b-4 border-orange-600 text-white">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  <!-- UNIFIED WONDERPEDIA HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="WonderPedia Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
           </svg>
-        </div>
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-none">
-            Times Table <span class="text-sky-600">Adventure</span>
-          </h1>
-          <p class="text-xs sm:text-sm font-medium text-slate-500">Explore & Play with Numbers 1 to 10</p>
-        </div>
-      </div>
+        </span>
+        <span>WonderPedia</span>
+      </a>
 
-      <!-- Mode Switcher & Controls -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Explorer vs Quiz Mode Toggle -->
-        <div class="bg-sky-100 p-1.5 rounded-2xl flex items-center gap-1 border-2 border-sky-200" role="tablist" aria-label="Learning Modes">
-          <button id="btn-mode-explore" role="tab" aria-selected="true"
-            class="btn-3d px-3 sm:px-4 py-2 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 bg-sky-500 text-white shadow-[0_3px_0_#0284C7]">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
-              <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            </svg>
-            <span>Explore</span>
-          </button>
-          <button id="btn-mode-quiz" role="tab" aria-selected="false"
-            class="btn-3d px-3 sm:px-4 py-2 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 text-slate-700 hover:bg-white/70">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-            </svg>
-            <span>Quiz Game</span>
-          </button>
-        </div>
-
-        <!-- Star Counter Badge -->
-        <div class="bg-amber-100 border-2 border-amber-300 px-3 py-2 rounded-2xl flex items-center gap-1.5 shadow-sm" title="Stars Earned">
-          <svg class="w-5 h-5 text-amber-500 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      <nav class="header-nav" aria-label="Page and Accessibility Controls">
+        <a href="../index.html" class="btn-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
-          <span id="star-count" class="font-number font-black text-amber-800 text-base sm:text-lg">0</span>
-        </div>
-
-        <!-- Sound Toggle Button -->
-        <button id="btn-sound" aria-label="Toggle Sound Effects"
-          class="btn-3d w-11 h-11 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 text-emerald-700 flex items-center justify-center shadow-[0_3px_0_#6EE7B7]">
-          <svg id="icon-sound-on" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          All Adventures
+        </a>
+        <button type="button" class="btn-pill" id="soundToggle" aria-pressed="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
-          <svg id="icon-sound-off" class="w-6 h-6 hidden text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <line x1="23" y1="9" x2="17" y2="15"/>
-            <line x1="17" y1="9" x2="23" y2="15"/>
-          </svg>
+          <span id="soundLabel">Sound On</span>
         </button>
-      </div>
+        <button type="button" class="btn-pill" id="textScaleBtn" aria-pressed="false">Text+</button>
+        <button type="button" class="btn-pill" id="contrastBtn" aria-pressed="false">High Contrast</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Content Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-5">
-
-    <!-- Mascot Character Banner -->
-    <section class="bg-white rounded-3xl p-3 sm:p-4 border-4 border-indigo-200 shadow-sm flex items-center gap-3 sm:gap-5">
-      <!-- Friendly Owl / Bot SVG Mascot -->
-      <div id="mascot-avatar" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gradient-to-b from-indigo-100 to-purple-100 border-2 border-indigo-300 flex items-center justify-center animate-float cursor-pointer" title="Click me for a cheer!">
-        <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 100 100">
-          <!-- Antenna -->
-          <line x1="50" y1="18" x2="50" y2="6" stroke="#6366F1" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="50" cy="6" r="5" fill="#F59E0B"/>
-          <!-- Ears -->
-          <rect x="12" y="42" width="10" height="22" rx="5" fill="#818CF8"/>
-          <rect x="78" y="42" width="10" height="22" rx="5" fill="#818CF8"/>
-          <!-- Head -->
-          <rect x="20" y="18" width="60" height="64" rx="22" fill="#4F46E5"/>
-          <rect x="26" y="24" width="48" height="52" rx="17" fill="#6366F1"/>
-          <!-- Screen Face -->
-          <rect x="30" y="32" width="40" height="28" rx="12" fill="#EEF2FF"/>
-          <!-- Happy Eyes -->
-          <circle cx="41" cy="45" r="5" fill="#1E1B4B"/>
-          <circle cx="43" cy="43" r="1.8" fill="#FFFFFF"/>
-          <circle cx="59" cy="45" r="5" fill="#1E1B4B"/>
-          <circle cx="61" cy="43" r="1.8" fill="#FFFFFF"/>
-          <!-- Rosy Cheeks -->
-          <ellipse cx="35" cy="52" rx="4" ry="2.5" fill="#FDA4AF"/>
-          <ellipse cx="65" cy="52" rx="4" ry="2.5" fill="#FDA4AF"/>
-          <!-- Smile -->
-          <path d="M 44 52 Q 50 58 56 52" stroke="#1E1B4B" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- Little Bowtie -->
-          <polygon points="50,82 40,76 40,88" fill="#F59E0B"/>
-          <polygon points="50,82 60,76 60,88" fill="#F59E0B"/>
-          <circle cx="50" cy="82" r="3" fill="#D97706"/>
+  <!-- MODULE HERO BANNER -->
+  <section class="module-banner">
+    <div class="container">
+      <a href="../index.html#adventures" class="breadcrumb">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
         </svg>
-      </div>
+        Back to Interactive Adventures Library
+      </a>
 
-      <!-- Speech Bubble -->
-      <div class="flex-1 bg-indigo-50/90 rounded-2xl px-4 py-3 border-2 border-indigo-100 relative">
-        <div class="flex items-center justify-between gap-2 mb-0.5">
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Professor Pip says:</span>
-          <button id="btn-random-fact" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg transition">
-            Pick Random!
+      <div class="banner-grid">
+        <div>
+          <span class="category-badge">Math &amp; Logic</span>
+          <h1>Times Table Adventure (1–10)</h1>
+          <p class="banner-sub">Tap any square in the multiplication grid to build a visual array, explore skip-counting patterns, or test your skills in the Star Challenge.</p>
+        </div>
+
+        <div class="mode-switcher" role="tablist" aria-label="Learning Mode">
+          <button type="button" class="mode-btn active" id="tabExplore" role="tab" aria-selected="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Grid Explorer
+          </button>
+          <button type="button" class="mode-btn" id="tabQuiz" role="tab" aria-selected="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Star Quiz
           </button>
         </div>
-        <p id="mascot-speech" class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
-          Tap any square on the colorful number grid to build a picture and see how multiplication works!
-        </p>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <!-- MAIN INTERACTIVE WORKSPACE -->
+  <main class="container">
     <!-- EXPLORER VIEW -->
-    <div id="view-explore" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      
-      <!-- Left Column: Interactive 1-10 Multiplication Grid (7 cols on lg) -->
-      <section class="lg:col-span-7 bg-white rounded-3xl p-3 sm:p-5 border-4 border-sky-200 shadow-md">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span>
-            Interactive 1–10 Grid
-          </h2>
-          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
-            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 border border-rose-200">Row (Groups)</span>
-            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 border border-sky-200">Column (Items)</span>
-          </div>
+    <div class="workspace-grid" id="explorerView">
+      <!-- Left: 10x10 Matrix -->
+      <section class="card" aria-labelledby="matrixHeading">
+        <div class="card-header">
+          <h2 class="card-title" id="matrixHeading">Interactive 10×10 Grid</h2>
+          <span style="font-weight:700; color:var(--text-secondary);">Tap a square</span>
         </div>
 
-        <!-- Responsive Grid Container -->
-        <div class="w-full overflow-x-auto pb-1">
-          <div id="multiplication-grid" 
-               class="grid grid-cols-11 gap-1 sm:gap-1.5 min-w-[330px] aspect-square max-w-[560px] mx-auto"
-               role="grid" aria-label="1 to 10 Multiplication Table">
-            <!-- Cells generated dynamically via JS -->
-          </div>
+        <div class="filter-strip" role="group" aria-label="Filter by table number">
+          <button type="button" class="filter-chip active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="1">1×</button>
+          <button type="button" class="filter-chip" data-filter="2">2×</button>
+          <button type="button" class="filter-chip" data-filter="3">3×</button>
+          <button type="button" class="filter-chip" data-filter="4">4×</button>
+          <button type="button" class="filter-chip" data-filter="5">5×</button>
+          <button type="button" class="filter-chip" data-filter="6">6×</button>
+          <button type="button" class="filter-chip" data-filter="7">7×</button>
+          <button type="button" class="filter-chip" data-filter="8">8×</button>
+          <button type="button" class="filter-chip" data-filter="9">9×</button>
+          <button type="button" class="filter-chip" data-filter="10">10×</button>
+        </div>
+
+        <div class="matrix-scroll">
+          <div class="times-grid" id="timesGrid" role="grid" aria-label="Multiplication table 1 through 10"></div>
         </div>
       </section>
 
-      <!-- Right Column: Visual Array Graphic Builder & Equation Breakdown (5 cols on lg) -->
-      <section class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border-4 border-amber-200 shadow-md flex flex-col gap-4">
-        
-        <!-- Big Equation Display Card -->
-        <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 rounded-2xl p-4 border-2 border-amber-200 text-center">
-          <div class="flex items-center justify-center gap-2 sm:gap-3 text-3xl sm:text-4xl font-number font-black">
-            <span id="eq-row" class="px-3.5 py-1.5 rounded-2xl bg-rose-500 text-white shadow-sm">3</span>
-            <span class="text-slate-400">×</span>
-            <span id="eq-col" class="px-3.5 py-1.5 rounded-2xl bg-sky-500 text-white shadow-sm">4</span>
-            <span class="text-slate-400">=</span>
-            <span id="eq-product" class="px-4 py-1.5 rounded-2xl bg-emerald-500 text-white shadow-sm">12</span>
-          </div>
-          
-          <!-- Repeated Addition Helper -->
-          <p id="eq-addition" class="mt-2.5 text-sm sm:text-base font-bold text-slate-600 bg-white/80 py-1.5 px-3 rounded-xl inline-block border border-amber-200">
-            3 groups of 4 = 4 + 4 + 4 = 12
-          </p>
+      <!-- Right: Visual Array Builder & Mascot Tip -->
+      <section class="card" aria-labelledby="builderHeading">
+        <div class="card-header">
+          <h2 class="card-title" id="builderHeading">Visual Array Builder</h2>
         </div>
 
-        <!-- Theme Object Selector for Visual Array -->
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2 rounded-2xl border-2 border-slate-100">
-          <span class="text-xs sm:text-sm font-bold text-slate-600 pl-2">Visual Toy:</span>
-          <div class="flex items-center gap-1.5" id="theme-selector">
-            <button data-theme="star" class="theme-btn btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-amber-950 shadow-[0_2px_0_#D97706]">
-              Stars
-            </button>
-            <button data-theme="apple" class="theme-btn btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-rose-50">
-              Apples
-            </button>
-            <button data-theme="rocket" class="theme-btn btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-sky-50">
-              Rockets
-            </button>
-            <button data-theme="block" class="theme-btn btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50">
-              Blocks
-            </button>
-          </div>
+        <div class="equation-hero" aria-live="polite">
+          <div class="equation-big" id="eqDisplay">3 × 4 = 12</div>
+          <div class="equation-words" id="eqWords">3 groups of 4 = 4 + 4 + 4 = 12</div>
         </div>
 
-        <!-- Visual Array Box -->
-        <div class="bg-slate-900 rounded-2xl p-3 sm:p-4 border-4 border-slate-800 min-h-[260px] sm:min-h-[300px] flex flex-col justify-between relative overflow-hidden">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-2">
-            <span id="array-label-rows">3 Rows</span>
-            <button id="btn-replay-array" class="text-sky-400 hover:text-sky-300 flex items-center gap-1 underline">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-              </svg>
-              Replay Pop!
-            </button>
-            <span id="array-label-cols">4 Columns</span>
-          </div>
+        <div class="shape-picker" role="group" aria-label="Choose array icon">
+          <button type="button" class="shape-btn active" data-shape="star">Stars</button>
+          <button type="button" class="shape-btn" data-shape="apple">Apples</button>
+          <button type="button" class="shape-btn" data-shape="rocket">Rockets</button>
+          <button type="button" class="shape-btn" data-shape="block">Blocks</button>
+        </div>
 
-          <!-- Dynamic Visual Objects Grid -->
-          <div id="visual-array-container" class="flex-1 flex flex-col justify-center items-center gap-2 py-1">
-            <!-- Rows of SVG objects rendered here -->
-          </div>
+        <div class="array-stage" id="arrayStage" aria-label="Visual array diagram"></div>
 
-          <!-- Skip Counting Footer Strip -->
-          <div class="mt-2 pt-2 border-t border-slate-800 text-center">
-            <span class="text-xs font-bold text-slate-400 mr-1">Skip Count:</span>
-            <span id="skip-count-strip" class="font-number font-extrabold text-sm sm:text-base text-amber-400 tracking-wide">
-              4, 8, 12!
-            </span>
+        <div class="mascot-tip">
+          <!-- Custom SVG Owl Mascot (Professor Pip) -->
+          <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="32" cy="34" r="24" fill="#0F766E"/>
+            <circle cx="23" cy="28" r="8" fill="#FFFFFF"/>
+            <circle cx="41" cy="28" r="8" fill="#FFFFFF"/>
+            <circle cx="24" cy="28" r="3.5" fill="#111827"/>
+            <circle cx="40" cy="28" r="3.5" fill="#111827"/>
+            <polygon points="32,33 27,40 37,40" fill="#F59E0B"/>
+            <path d="M14 16 L32 8 L50 16 L32 22 Z" fill="#1E3A8A"/>
+          </svg>
+          <div>
+            <strong style="font-family:var(--font-display); display:block; color:var(--accent-teal);">Professor Pip's Trick</strong>
+            <p id="pipTipText">Multiplying by 3 is like doubling a number and adding one more group!</p>
           </div>
         </div>
 
-        <!-- Quick Row Filter / Practice Bar -->
-        <div class="bg-sky-50 rounded-2xl p-3 border-2 border-sky-100">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Jump to a Table:</span>
-            <button id="btn-clear-highlight" class="text-xs font-bold text-slate-500 hover:text-slate-800">Show All</button>
-          </div>
-          <div id="quick-table-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-            <!-- 1 to 10 quick buttons generated by JS -->
-          </div>
+        <div class="skip-strip">
+          <strong style="font-family:var(--font-display); font-size:calc(0.95rem * var(--scale));">Skip-Counting Path:</strong>
+          <div class="skip-numbers" id="skipStrip"></div>
         </div>
-
       </section>
     </div>
 
-    <!-- QUIZ CHALLENGE VIEW (Hidden by default) -->
-    <div id="view-quiz" class="hidden max-w-3xl w-full mx-auto">
-      <section class="bg-white rounded-3xl p-5 sm:p-8 border-4 border-emerald-300 shadow-lg text-center flex flex-col gap-6">
-        
-        <!-- Quiz Header Stats -->
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 px-4 py-3 rounded-2xl border-2 border-emerald-200">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold text-emerald-800">Focus Table:</span>
-            <select id="quiz-table-select" class="bg-white border-2 border-emerald-300 rounded-xl px-3 py-1.5 font-bold text-slate-800 text-sm focus:outline-none focus:border-emerald-500">
-              <option value="all">All Tables (1–10)</option>
-              <option value="1">1× Table</option>
-              <option value="2">2× Table</option>
-              <option value="3">3× Table</option>
-              <option value="4">4× Table</option>
-              <option value="5">5× Table</option>
-              <option value="6">6× Table</option>
-              <option value="7">7× Table</option>
-              <option value="8">8× Table</option>
-              <option value="9">9× Table</option>
-              <option value="10">10× Table</option>
-            </select>
-          </div>
-
-          <div class="flex items-center gap-4">
-            <div class="text-sm font-bold text-slate-600">
-              Streak: <span id="quiz-streak" class="font-number font-black text-orange-500 text-lg">0</span> 🔥
-            </div>
-            <button id="btn-quiz-hint" class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-[0_3px_0_#D97706]">
-              Show Visual Hint
-            </button>
-          </div>
+    <!-- QUIZ VIEW -->
+    <section class="card quiz-panel" id="quizView" aria-labelledby="quizHeading">
+      <div class="quiz-stats">
+        <h2 class="card-title" id="quizHeading">Star Multiplication Challenge</h2>
+        <div style="display:flex; gap:12px; font-family:var(--font-display); font-weight:800;">
+          <span style="background:var(--accent-amber-soft); color:var(--accent-amber); padding:6px 14px; border-radius:999px;">
+            Stars: <span id="starCount">0</span>
+          </span>
+          <span style="background:var(--accent-teal-soft); color:var(--accent-teal); padding:6px 14px; border-radius:999px;">
+            Streak: <span id="streakCount">0</span>
+          </span>
         </div>
+      </div>
 
-        <!-- Quiz Question Card -->
-        <div id="quiz-card" class="py-4">
-          <p class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-2">Solve the Multiplication Puzzle</p>
-          <div class="inline-flex items-center justify-center gap-3 sm:gap-5 text-5xl sm:text-7xl font-number font-black bg-sky-50 px-6 sm:px-10 py-5 rounded-3xl border-4 border-sky-200 shadow-inner">
-            <span id="quiz-num-a" class="text-rose-500">4</span>
-            <span class="text-slate-400">×</span>
-            <span id="quiz-num-b" class="text-sky-500">5</span>
-            <span class="text-slate-400">=</span>
-            <span id="quiz-mystery" class="w-20 sm:w-28 h-16 sm:h-24 rounded-2xl bg-amber-100 border-4 border-dashed border-amber-400 text-amber-600 flex items-center justify-center">?</span>
-          </div>
-        </div>
+      <div class="equation-hero">
+        <div style="font-weight:700; color:var(--text-secondary); margin-bottom:4px;">Solve this equation:</div>
+        <div class="equation-big" id="quizQuestion">6 × 7 = ?</div>
+      </div>
 
-        <!-- Optional Visual Hint Box inside Quiz -->
-        <div id="quiz-hint-box" class="hidden bg-slate-900 rounded-2xl p-4 border-4 border-slate-800 max-w-md mx-auto w-full">
-          <p class="text-xs font-bold text-amber-300 mb-2" id="quiz-hint-text">Count the stars in 4 rows of 5!</p>
-          <div id="quiz-hint-visual" class="flex flex-col items-center gap-1.5"></div>
-        </div>
+      <div class="quiz-options" id="quizOptions"></div>
 
-        <!-- Multiple Choice Big Kid-Friendly Buttons -->
-        <div id="quiz-options" class="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto w-full">
-          <!-- 4 big tactile answer buttons generated via JS -->
-        </div>
+      <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <button type="button" class="btn-pill" id="quizHintBtn">Show Visual Hint</button>
+        <p id="quizFeedback" aria-live="polite" style="font-weight:700;"></p>
+      </div>
 
-        <!-- Feedback Message -->
-        <div id="quiz-feedback" class="min-h-[32px] font-bold text-lg sm:text-xl text-emerald-600"></div>
-
-      </section>
-    </div>
-
+      <div class="array-stage" id="quizHintStage" style="display:none; margin-top:14px;"></div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="text-center py-4 text-xs sm:text-sm font-semibold text-slate-500">
-    Click or hover any square to explore patterns • Earn stars in Quiz Mode!
+  <!-- UNIFIED WONDERPEDIA FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </span>
+          <strong style="font-family:var(--font-display); font-size:1.15rem;">WonderPedia Kids Encyclopedia</strong>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="../index.html">Home</a>
+          <a href="../index.html#adventures">All Adventures</a>
+          <a href="../index.html#compass">Curiosity Compass</a>
+          <a href="../index.html#parents">For Parents</a>
+        </nav>
+      </div>
+      <p class="footer-meta">Built for curious minds — WCAG AAA accessible, zero ads, zero tracking, 100% interactive inquiry.</p>
+    </div>
   </footer>
 
   <script>
-    /**
-     * Kids Multiplication Adventure (1 - 10)
-     * Interactive Grid, Visual Array Graphic Builder, Web Audio SFX, and Quiz Challenge
-     */
+    // State
+    let selectedRow = 3;
+    let selectedCol = 4;
+    let currentFilter = 'all';
+    let currentShape = 'star';
+    let soundEnabled = true;
+    let stars = 0;
+    let streak = 0;
+    let quizA = 6, quizB = 7;
 
-    // --- State Management ---
-    const state = {
-      selectedRow: 3,
-      selectedCol: 4,
-      focusTable: null, // null or 1..10
-      visualTheme: 'star', // 'star' | 'apple' | 'rocket' | 'block'
-      soundEnabled: true,
-      mode: 'explore', // 'explore' | 'quiz'
-      stars: 0,
-      streak: 0,
-      quizA: 3,
-      quizB: 4,
-      quizAnswered: false
+    // Web Audio Chime
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, duration = 0.12, type = 'sine') {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    // Vector Shape SVGs (Zero Emojis)
+    const SHAPES = {
+      star: `<svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      apple: `<svg width="24" height="24" viewBox="0 0 24 24" fill="#E11D48" stroke="#9F1239" stroke-width="1.8" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5" fill="none" stroke="#0F766E"/></svg>`,
+      rocket: `<svg width="24" height="24" viewBox="0 0 24 24" fill="#2563EB" stroke="#1E3A8A" stroke-width="1.8" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`,
+      block: `<svg width="24" height="24" viewBox="0 0 24 24" fill="#0D9488" stroke="#115E59" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>`
     };
 
-    // --- Web Audio API Synthesizer (Gentle, Kid-Friendly Chimes & Pops) ---
-    let audioCtx = null;
+    const TIPS = {
+      1: "Any number times 1 stays the exact same—like looking in a mirror!",
+      2: "Multiplying by 2 is just doubling the number (adding it to itself).",
+      3: "Double the number first, then add one more group!",
+      4: "Double the number twice! For example, 4 × 6 is double 6 (12), doubled again (24).",
+      5: "Every answer in the 5× table ends in either 5 or 0!",
+      6: "Multiply by 5 first, then add one extra group.",
+      7: "Break 7 into 5 + 2: multiply by 5, multiply by 2, and add them together!",
+      8: "Double the number three times in a row!",
+      9: "Multiply by 10, then subtract one group. Notice how the digits always add up to 9!",
+      10: "Just place a zero at the end of the number!"
+    };
 
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) {
-          audioCtx = new AudioContext();
-        }
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playSound(type) {
-      if (!state.soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-
-      const now = audioCtx.currentTime;
-
-      if (type === 'pop') {
-        // Gentle bubble pop
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(380, now);
-        osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.11);
-      } else if (type === 'hover') {
-        // Ultra soft tick
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
-        gain.gain.setValueAtTime(0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.045);
-      } else if (type === 'success') {
-        // Cheerful major triad arpeggio
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          const startTime = now + idx * 0.07;
-          osc.frequency.setValueAtTime(freq, startTime);
-          gain.gain.setValueAtTime(0.16, startTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.28);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(startTime);
-          osc.stop(startTime + 0.3);
-        });
-      } else if (type === 'oops') {
-        // Gentle low boop
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.linearRampToValueAtTime(175, now + 0.22);
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.25);
-      }
-    }
-
-    // --- SVG Toy Generators for Visual Array ---
-    const rowPalette = [
-      '#F43F5E', '#F97316', '#F59E0B', '#10B981', '#06B6D4',
-      '#3B82F6', '#6366F1', '#8B5CF6', '#EC4899', '#14B8A6'
-    ];
-
-    function getToySVG(theme, color, sizeClass) {
-      if (theme === 'star') {
-        return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="${color}" stroke="#FFF" stroke-width="1.2">
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-        </svg>`;
-      } else if (theme === 'apple') {
-        return `<svg class="${sizeClass}" viewBox="0 0 24 24">
-          <path d="M12 6C9.5 4.5 5 5.5 5 10.5C5 15.5 8.5 20 12 20C15.5 20 19 15.5 19 10.5C19 5.5 14.5 4.5 12 6Z" fill="${color}" stroke="#FFF" stroke-width="1.2"/>
-          <path d="M12 6C12 3.5 14 2 15.5 2" stroke="#A3E635" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <ellipse cx="14.5" cy="4.2" rx="2.2" ry="1.2" fill="#4ADE80"/>
-        </svg>`;
-      } else if (theme === 'rocket') {
-        return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2.5C12 2.5 17.5 6.5 17.5 13.5L19.5 16.5H15.5L14 19H10L8.5 16.5H4.5L6.5 13.5C6.5 6.5 12 2.5 12 2.5Z" fill="${color}" stroke="#FFF" stroke-width="1.2"/>
-          <circle cx="12" cy="10.5" r="2.2" fill="#E0F2FE"/>
-          <path d="M10 19L12 22L14 19" fill="#FBBF24"/>
-        </svg>`;
-      } else {
-        // Building Block
-        return `<svg class="${sizeClass}" viewBox="0 0 24 24">
-          <rect x="7" y="2" width="10" height="4" rx="1.5" fill="${color}" stroke="#FFF" stroke-width="1.2"/>
-          <rect x="3" y="5" width="18" height="16" rx="3.5" fill="${color}" stroke="#FFF" stroke-width="1.4"/>
-          <circle cx="8.5" cy="10" r="1.5" fill="rgba(255,255,255,0.45)"/>
-          <circle cx="15.5" cy="10" r="1.5" fill="rgba(255,255,255,0.45)"/>
-        </svg>`;
-      }
-    }
-
-    // --- Mascot Speech & Animation ---
-    function setMascotMessage(text, jump = false) {
-      const speechEl = document.getElementById('mascot-speech');
-      const avatarEl = document.getElementById('mascot-avatar');
-      speechEl.textContent = text;
-      if (jump) {
-        avatarEl.classList.remove('animate-jump');
-        void avatarEl.offsetWidth; // trigger reflow
-        avatarEl.classList.add('animate-jump');
-      }
-    }
-
-    function getFunMathTip(r, c) {
-      const prod = r * c;
-      if (r === 1 || c === 1) return `Magic 1s rule! Any number times 1 stays the exact same: ${r} × ${c} = ${prod}!`;
-      if (r === 10 || c === 10) return `Super 10s trick! Just put a zero at the end: ${r} × ${c} = ${prod}!`;
-      if (r === 5 || c === 5) return `High-five! Multiplying by 5 always ends in 0 or 5. Here ${r} × ${c} = ${prod}!`;
-      if (r === c) return `Square number alert! ${r} rows and ${c} columns make a perfect square of ${prod}!`;
-      if (r === 2 || c === 2) return `Doubles power! ${r} × ${c} is just doubling to get ${prod}!`;
-      if (r === 9 || c === 9) return `Neat 9s pattern: The digits of ${prod} (${Math.floor(prod/10)} + ${prod%10}) add up to 9!`;
-      return `Look at the picture: ${r} rows with ${c} ${state.visualTheme}s in each row makes ${prod} altogether!`;
-    }
-
-    // --- Build 1x1 to 10x10 Grid ---
-    function buildGrid() {
-      const grid = document.getElementById('multiplication-grid');
+    // Build 10x10 Grid
+    function renderGrid() {
+      const grid = document.getElementById('timesGrid');
       grid.innerHTML = '';
 
-      // Top-left corner "×" cell
+      // Top-left corner
       const corner = document.createElement('div');
-      corner.className = 'rounded-lg sm:rounded-xl bg-amber-400 text-amber-950 font-black text-base sm:text-xl flex items-center justify-center shadow-sm border-b-2 border-amber-600';
+      corner.className = 'grid-header-cell';
       corner.textContent = '×';
       grid.appendChild(corner);
 
-      // Column headers (1 to 10)
+      // Column headers
       for (let c = 1; c <= 10; c++) {
-        const colHeader = document.createElement('button');
-        colHeader.type = 'button';
-        colHeader.dataset.colHeader = c;
-        colHeader.className = 'header-col btn-3d rounded-lg sm:rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-number font-black text-xs sm:text-base flex items-center justify-center shadow-[0_2px_0_#0284C7] transition-colors';
-        colHeader.textContent = c;
-        colHeader.setAttribute('aria-label', `Column ${c}`);
-        colHeader.addEventListener('click', () => {
-          selectCell(state.selectedRow, c, true);
-        });
-        grid.appendChild(colHeader);
+        const th = document.createElement('div');
+        th.className = 'grid-header-cell' + (c === selectedCol ? ' highlight-axis' : '');
+        th.textContent = c;
+        grid.appendChild(th);
       }
 
-      // Rows 1 to 10
+      // Rows
       for (let r = 1; r <= 10; r++) {
-        // Row header
-        const rowHeader = document.createElement('button');
-        rowHeader.type = 'button';
-        rowHeader.dataset.rowHeader = r;
-        rowHeader.className = 'header-row btn-3d rounded-lg sm:rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-number font-black text-xs sm:text-base flex items-center justify-center shadow-[0_2px_0_#E11D48] transition-colors';
-        rowHeader.textContent = r;
-        rowHeader.setAttribute('aria-label', `Row ${r}`);
-        rowHeader.addEventListener('click', () => {
-          selectCell(r, state.selectedCol, true);
-        });
-        grid.appendChild(rowHeader);
+        const rh = document.createElement('div');
+        rh.className = 'grid-header-cell' + (r === selectedRow ? ' highlight-axis' : '');
+        rh.textContent = r;
+        grid.appendChild(rh);
 
-        // Product Cells
         for (let c = 1; c <= 10; c++) {
-          const product = r * c;
-          const cell = document.createElement('button');
-          cell.type = 'button';
-          cell.dataset.row = r;
-          cell.dataset.col = c;
-          cell.textContent = product;
-          cell.setAttribute('aria-label', `${r} times ${c} equals ${product}`);
-          cell.className = 'grid-cell rounded-lg sm:rounded-xl font-number font-extrabold text-xs sm:text-base flex items-center justify-center transition-all duration-150 cursor-pointer border border-slate-200 bg-slate-50 text-slate-700 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cell-btn';
+          btn.textContent = r * c;
+          btn.setAttribute('aria-label', `${r} times ${c} equals ${r * c}`);
 
-          // Hover preview
-          cell.addEventListener('mouseenter', () => {
-            highlightCrosshair(r, c, true);
-            playSound('hover');
-          });
-
-          // Click / Touch selection
-          cell.addEventListener('click', () => {
-            selectCell(r, c, true);
-          });
-
-          grid.appendChild(cell);
-        }
-      }
-
-      // Reset crosshair to selected cell when leaving grid
-      grid.addEventListener('mouseleave', () => {
-        highlightCrosshair(state.selectedRow, state.selectedCol, false);
-      });
-    }
-
-    // --- Highlight Row, Column, and Intersection ---
-    function highlightCrosshair(activeR, activeC, isHovering) {
-      const cells = document.querySelectorAll('.grid-cell');
-      const rowHeaders = document.querySelectorAll('.header-row');
-      const colHeaders = document.querySelectorAll('.header-col');
-
-      rowHeaders.forEach(h => {
-        const r = Number(h.dataset.rowHeader);
-        if (r === activeR) {
-          h.classList.add('ring-4', 'ring-rose-300', 'scale-105', 'z-10');
-        } else {
-          h.classList.remove('ring-4', 'ring-rose-300', 'scale-105', 'z-10');
-        }
-      });
-
-      colHeaders.forEach(h => {
-        const c = Number(h.dataset.colHeader);
-        if (c === activeC) {
-          h.classList.add('ring-4', 'ring-sky-300', 'scale-105', 'z-10');
-        } else {
-          h.classList.remove('ring-4', 'ring-sky-300', 'scale-105', 'z-10');
-        }
-      });
-
-      cells.forEach(cell => {
-        const r = Number(cell.dataset.row);
-        const c = Number(cell.dataset.col);
-
-        // Reset base classes
-        cell.className = 'grid-cell rounded-lg sm:rounded-xl font-number font-extrabold text-xs sm:text-base flex items-center justify-center transition-all duration-150 cursor-pointer border';
-
-        // Dim if a single table filter is active and doesn't match
-        const dimmed = state.focusTable !== null && r !== state.focusTable && c !== state.focusTable;
-
-        if (r === activeR && c === activeC) {
-          // Exact Intersection Cell
-          cell.classList.add(
-            'bg-amber-400', 'text-amber-950', 'border-amber-600', 'border-2',
-            'scale-110', 'shadow-md', 'z-20', 'font-black'
-          );
-        } else if (r === activeR && c < activeC) {
-          // Row path leading to intersection
-          cell.classList.add('bg-rose-100', 'text-rose-800', 'border-rose-300');
-        } else if (c === activeC && r < activeR) {
-          // Column path leading to intersection
-          cell.classList.add('bg-sky-100', 'text-sky-800', 'border-sky-300');
-        } else if (r === activeR || c === activeC) {
-          // Remainder of active row/col
-          cell.classList.add('bg-indigo-50/70', 'text-slate-700', 'border-indigo-200');
-        } else if (r === c) {
-          // Diagonal square numbers subtle tint
-          cell.classList.add('bg-purple-50/70', 'text-purple-800', 'border-purple-200');
-        } else {
-          cell.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
-        }
-
-        if (dimmed && r !== activeR && c !== activeC) {
-          cell.classList.add('opacity-30');
-        }
-      });
-    }
-
-    // --- Select a Multiplication Fact & Render Visual Array ---
-    function selectCell(r, c, animate = true) {
-      state.selectedRow = r;
-      state.selectedCol = c;
-      const product = r * c;
-
-      if (animate) {
-        playSound('pop');
-      }
-
-      highlightCrosshair(r, c, false);
-
-      // Update Equation Card
-      document.getElementById('eq-row').textContent = r;
-      document.getElementById('eq-col').textContent = c;
-      document.getElementById('eq-product').textContent = product;
-
-      // Repeated Addition String
-      const addTerms = Array(r).fill(c).join(' + ');
-      const groupWord = r === 1 ? 'group' : 'groups';
-      document.getElementById('eq-addition').textContent = `${r} ${groupWord} of ${c} = ${addTerms} = ${product}`;
-
-      // Update Array Labels
-      document.getElementById('array-label-rows').textContent = `${r} ${r === 1 ? 'Row' : 'Rows'}`;
-      document.getElementById('array-label-cols').textContent = `${c} ${c === 1 ? 'Column' : 'Columns'}`;
-
-      // Skip Counting Strip
-      const skipNums = [];
-      for (let i = 1; i <= r; i++) {
-        skipNums.push(i * c);
-      }
-      document.getElementById('skip-count-strip').textContent = skipNums.join(', ') + '!';
-
-      // Render Animated Visual Objects
-      renderVisualArray(r, c, 'visual-array-container');
-
-      // Update Mascot Speech
-      if (animate) {
-        setMascotMessage(getFunMathTip(r, c), true);
-      }
-    }
-
-    function renderVisualArray(rows, cols, containerId) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = '';
-
-      // Choose responsive icon size depending on grid density
-      let sizeClass = 'w-6 h-6 sm:w-7 sm:h-7';
-      if (rows > 7 || cols > 7) {
-        sizeClass = 'w-4 h-4 sm:w-5 sm:h-5';
-      } else if (rows > 5 || cols > 5) {
-        sizeClass = 'w-5 h-5 sm:w-6 sm:h-6';
-      }
-
-      let delayCounter = 0;
-      for (let r = 0; r < rows; r++) {
-        const rowDiv = document.createElement('div');
-        rowDiv.className = 'flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-xl bg-slate-800/80 border border-slate-700/70';
-        const color = rowPalette[r % rowPalette.length];
-
-        for (let c = 0; c < cols; c++) {
-          const itemWrapper = document.createElement('div');
-          itemWrapper.className = 'animate-pop-in opacity-0';
-          itemWrapper.style.animationDelay = `${Math.min(delayCounter * 18, 550)}ms`;
-          itemWrapper.innerHTML = getToySVG(state.visualTheme, color, sizeClass);
-          rowDiv.appendChild(itemWrapper);
-          delayCounter++;
-        }
-
-        // Row running count badge on the right
-        const badge = document.createElement('span');
-        badge.className = 'ml-1.5 text-[11px] sm:text-xs font-number font-black text-slate-300 bg-slate-700 px-1.5 py-0.5 rounded-md';
-        badge.textContent = (r + 1) * cols;
-        rowDiv.appendChild(badge);
-
-        container.appendChild(rowDiv);
-      }
-    }
-
-    // --- Quick Table Filter Buttons (1 - 10) ---
-    function buildQuickTableButtons() {
-      const container = document.getElementById('quick-table-buttons');
-      container.innerHTML = '';
-      for (let n = 1; n <= 10; n++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.tableBtn = n;
-        btn.textContent = `${n}×`;
-        btn.className = 'table-filter-btn btn-3d py-1.5 rounded-xl font-number font-extrabold text-xs sm:text-sm bg-white border border-sky-200 text-sky-700 hover:bg-sky-500 hover:text-white transition';
-        btn.addEventListener('click', () => {
-          if (state.focusTable === n) {
-            state.focusTable = null;
-          } else {
-            state.focusTable = n;
-            selectCell(n, state.selectedCol, true);
-            setMascotMessage(`Highlighting the ${n}× times table! Notice how every number jumps by ${n}!`, true);
+          if (r === selectedRow && c === selectedCol) {
+            btn.classList.add('is-selected');
+          } else if ((r === selectedRow && c < selectedCol) || (c === selectedCol && r < selectedRow)) {
+            btn.classList.add('in-crosshair');
           }
-          updateTableFilterUI();
-          highlightCrosshair(state.selectedRow, state.selectedCol, false);
-        });
-        container.appendChild(btn);
-      }
-    }
 
-    function updateTableFilterUI() {
-      document.querySelectorAll('.table-filter-btn').forEach(btn => {
-        const n = Number(btn.dataset.tableBtn);
-        if (state.focusTable === n) {
-          btn.classList.remove('bg-white', 'text-sky-700');
-          btn.classList.add('bg-sky-600', 'text-white', 'ring-2', 'ring-sky-300');
-        } else {
-          btn.classList.add('bg-white', 'text-sky-700');
-          btn.classList.remove('bg-sky-600', 'text-white', 'ring-2', 'ring-sky-300');
-        }
-      });
-    }
+          if (currentFilter !== 'all') {
+            const f = Number(currentFilter);
+            if (r !== f && c !== f) btn.classList.add('dimmed');
+          }
 
-    // --- Quiz Challenge Mode ---
-    function generateQuizQuestion() {
-      state.quizAnswered = false;
-      document.getElementById('quiz-feedback').textContent = '';
-      document.getElementById('quiz-hint-box').classList.add('hidden');
-      const mysteryEl = document.getElementById('quiz-mystery');
-      mysteryEl.textContent = '?';
-      mysteryEl.className = 'w-20 sm:w-28 h-16 sm:h-24 rounded-2xl bg-amber-100 border-4 border-dashed border-amber-400 text-amber-600 flex items-center justify-center';
-
-      const tableChoice = document.getElementById('quiz-table-select').value;
-      const a = tableChoice === 'all' ? Math.floor(Math.random() * 10) + 1 : Number(tableChoice);
-      const b = Math.floor(Math.random() * 10) + 1;
-
-      // Randomly swap a and b for variety
-      if (Math.random() > 0.5) {
-        state.quizA = a;
-        state.quizB = b;
-      } else {
-        state.quizA = b;
-        state.quizB = a;
-      }
-
-      const correct = state.quizA * state.quizB;
-      document.getElementById('quiz-num-a').textContent = state.quizA;
-      document.getElementById('quiz-num-b').textContent = state.quizB;
-
-      // Generate 3 plausible distractors
-      const optionsSet = new Set([correct]);
-      const candidates = [
-        correct + state.quizA,
-        Math.max(1, correct - state.quizA),
-        correct + state.quizB,
-        Math.max(1, correct - state.quizB),
-        correct + 1,
-        Math.max(1, correct - 1),
-        correct + 10,
-        (state.quizA + 1) * state.quizB
-      ];
-
-      // Shuffle candidates
-      candidates.sort(() => Math.random() - 0.5);
-      for (const cand of candidates) {
-        if (optionsSet.size < 4 && cand !== correct && cand > 0) {
-          optionsSet.add(cand);
-        }
-      }
-      while (optionsSet.size < 4) {
-        optionsSet.add(Math.floor(Math.random() * 100) + 1);
-      }
-
-      const options = Array.from(optionsSet).sort(() => Math.random() - 0.5);
-      const optionsContainer = document.getElementById('quiz-options');
-      optionsContainer.innerHTML = '';
-
-      options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = opt;
-        btn.className = 'quiz-opt-btn btn-3d py-4 sm:py-5 rounded-2xl font-number font-black text-2xl sm:text-3xl bg-white hover:bg-sky-50 text-slate-800 border-4 border-sky-200 shadow-[0_5px_0_#BAE6FD] transition';
-        btn.addEventListener('click', () => handleQuizAnswer(opt, btn));
-        optionsContainer.appendChild(btn);
-      });
-    }
-
-    function handleQuizAnswer(chosen, btnEl) {
-      if (state.quizAnswered) return;
-      const correct = state.quizA * state.quizB;
-      const feedbackEl = document.getElementById('quiz-feedback');
-
-      if (chosen === correct) {
-        state.quizAnswered = true;
-        state.stars += 1;
-        state.streak += 1;
-        document.getElementById('star-count').textContent = state.stars;
-        document.getElementById('quiz-streak').textContent = state.streak;
-
-        // Reveal answer in mystery box
-        const mysteryEl = document.getElementById('quiz-mystery');
-        mysteryEl.textContent = correct;
-        mysteryEl.className = 'w-20 sm:w-28 h-16 sm:h-24 rounded-2xl bg-emerald-500 border-4 border-emerald-600 text-white flex items-center justify-center animate-pop-in';
-
-        btnEl.classList.remove('bg-white', 'border-sky-200', 'text-slate-800');
-        btnEl.classList.add('bg-emerald-500', 'border-emerald-700', 'text-white', 'shadow-[0_5px_0_#047857]');
-
-        playSound('success');
-        launchConfetti();
-
-        const cheers = [
-          `Awesome job! ${state.quizA} × ${state.quizB} = ${correct}! You earned a gold star!`,
-          `Superstar math! ${correct} is spot on! Keep that streak going!`,
-          `Woohoo! You nailed ${state.quizA} × ${state.quizB} = ${correct}!`
-        ];
-        const msg = cheers[Math.floor(Math.random() * cheers.length)];
-        feedbackEl.textContent = `⭐ +1 Star! ${state.quizA} × ${state.quizB} = ${correct}`;
-        feedbackEl.className = 'min-h-[32px] font-bold text-lg sm:text-xl text-emerald-600';
-        setMascotMessage(msg, true);
-
-        setTimeout(() => {
-          if (state.mode === 'quiz') generateQuizQuestion();
-        }, 1700);
-
-      } else {
-        // Gentle encouragement on wrong try
-        state.streak = 0;
-        document.getElementById('quiz-streak').textContent = state.streak;
-        playSound('oops');
-
-        btnEl.classList.remove('bg-white', 'border-sky-200');
-        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-700', 'animate-wobble');
-        btnEl.disabled = true;
-
-        feedbackEl.textContent = `Not quite! Try another number or tap "Show Visual Hint"!`;
-        feedbackEl.className = 'min-h-[32px] font-bold text-base sm:text-lg text-rose-600';
-        setMascotMessage(`Almost! Tap "Show Visual Hint" if you want to count ${state.quizA} groups of ${state.quizB}!`, false);
-      }
-    }
-
-    // --- Confetti Celebration Effect ---
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#F59E0B', '#10B981', '#3B82F6', '#F43F5E', '#8B5CF6', '#EC4899'];
-      const pieces = Array.from({ length: 65 }, () => ({
-        x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
-        y: canvas.height * 0.45,
-        vx: (Math.random() - 0.5) * 14,
-        vy: Math.random() * -12 - 4,
-        size: Math.random() * 8 + 6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 12
-      }));
-
-      let frame = 0;
-      function animate() {
-        frame++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.42; // gravity
-          p.rot += p.vRot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-          ctx.restore();
-        });
-        if (frame < 75) {
-          requestAnimationFrame(animate);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
-      requestAnimationFrame(animate);
-    }
-
-    // --- Mode Switching & Event Wiring ---
-    function switchMode(newMode) {
-      state.mode = newMode;
-      const exploreView = document.getElementById('view-explore');
-      const quizView = document.getElementById('view-quiz');
-      const btnExplore = document.getElementById('btn-mode-explore');
-      const btnQuiz = document.getElementById('btn-mode-quiz');
-
-      playSound('pop');
-
-      if (newMode === 'explore') {
-        exploreView.classList.remove('hidden');
-        quizView.classList.add('hidden');
-        btnExplore.className = 'btn-3d px-3 sm:px-4 py-2 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 bg-sky-500 text-white shadow-[0_3px_0_#0284C7]';
-        btnExplore.setAttribute('aria-selected', 'true');
-        btnQuiz.className = 'btn-3d px-3 sm:px-4 py-2 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 text-slate-700 hover:bg-white/70';
-        btnQuiz.setAttribute('aria-selected', 'false');
-        setMascotMessage('Welcome back to Explorer Mode! Tap any square to see its visual picture.', true);
-      } else {
-        exploreView.classList.add('hidden');
-        quizView.classList.remove('hidden');
-        btnQuiz.className = 'btn-3d px-3 sm:px-4 py-2 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 bg-emerald-500 text-white shadow-[0_3px_0_#059669]';
-        btnQuiz.setAttribute('aria-selected', 'true');
-        btnExplore.className = 'btn-3d px-3 sm:px-4 py-2 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 text-slate-700 hover:bg-white/70';
-        btnExplore.setAttribute('aria-selected', 'false');
-        setMascotMessage('Quiz Time! Solve the puzzle to collect shiny gold stars!', true);
-        generateQuizQuestion();
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      buildGrid();
-      buildQuickTableButtons();
-      selectCell(3, 4, false);
-
-      // Mode buttons
-      document.getElementById('btn-mode-explore').addEventListener('click', () => switchMode('explore'));
-      document.getElementById('btn-mode-quiz').addEventListener('click', () => switchMode('quiz'));
-
-      // Sound toggle
-      document.getElementById('btn-sound').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        document.getElementById('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
-        document.getElementById('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
-        if (state.soundEnabled) playSound('pop');
-      });
-
-      // Theme buttons (Stars, Apples, Rockets, Blocks)
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.visualTheme = btn.dataset.theme;
-          document.querySelectorAll('.theme-btn').forEach(b => {
-            b.className = 'theme-btn btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-amber-50';
+          btn.addEventListener('click', () => {
+            selectedRow = r;
+            selectedCol = c;
+            playTone(300 + (r * c * 4), 0.14, 'triangle');
+            renderGrid();
+            renderArray();
           });
-          btn.className = 'theme-btn btn-3d px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-amber-950 shadow-[0_2px_0_#D97706]';
-          selectCell(state.selectedRow, state.selectedCol, true);
-        });
-      });
 
-      // Replay pop animation button
-      document.getElementById('btn-replay-array').addEventListener('click', () => {
-        selectCell(state.selectedRow, state.selectedCol, true);
-      });
-
-      // Clear table filter
-      document.getElementById('btn-clear-highlight').addEventListener('click', () => {
-        state.focusTable = null;
-        updateTableFilterUI();
-        highlightCrosshair(state.selectedRow, state.selectedCol, false);
-        playSound('pop');
-      });
-
-      // Mascot click & Random Fact button
-      document.getElementById('mascot-avatar').addEventListener('click', () => {
-        playSound('success');
-        setMascotMessage('You are doing amazing! Every multiplication problem is just fast counting!', true);
-      });
-
-      document.getElementById('btn-random-fact').addEventListener('click', () => {
-        if (state.mode === 'quiz') {
-          generateQuizQuestion();
-          playSound('pop');
-        } else {
-          const r = Math.floor(Math.random() * 10) + 1;
-          const c = Math.floor(Math.random() * 10) + 1;
-          selectCell(r, c, true);
+          grid.appendChild(btn);
         }
-      });
+      }
+    }
 
-      // Quiz controls
-      document.getElementById('quiz-table-select').addEventListener('change', () => {
-        playSound('pop');
-        generateQuizQuestion();
-      });
+    // Build Visual Array & Skip-Counting
+    function renderArray() {
+      const product = selectedRow * selectedCol;
+      document.getElementById('eqDisplay').textContent = `${selectedRow} × ${selectedCol} = ${product}`;
 
-      document.getElementById('btn-quiz-hint').addEventListener('click', () => {
-        playSound('pop');
-        const hintBox = document.getElementById('quiz-hint-box');
-        hintBox.classList.remove('hidden');
-        document.getElementById('quiz-hint-text').textContent =
-          `Count the objects: ${state.quizA} rows of ${state.quizB}!`;
-        renderVisualArray(state.quizA, state.quizB, 'quiz-hint-visual');
+      const additionParts = Array(selectedRow).fill(selectedCol).join(' + ');
+      document.getElementById('eqWords').textContent =
+        `${selectedRow} group${selectedRow > 1 ? 's' : ''} of ${selectedCol} = ${additionParts} = ${product}`;
+
+      const stage = document.getElementById('arrayStage');
+      stage.innerHTML = '';
+      for (let r = 1; r <= selectedRow; r++) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'array-row';
+        rowDiv.style.animationDelay = `${r * 0.03}s`;
+
+        const tag = document.createElement('span');
+        tag.className = 'row-tag';
+        tag.textContent = `Row ${r}:`;
+        rowDiv.appendChild(tag);
+
+        for (let c = 1; c <= selectedCol; c++) {
+          const iconSpan = document.createElement('span');
+          iconSpan.innerHTML = SHAPES[currentShape];
+          rowDiv.appendChild(iconSpan);
+        }
+        stage.appendChild(rowDiv);
+      }
+
+      document.getElementById('pipTipText').textContent = TIPS[selectedRow] || TIPS[selectedCol];
+
+      // Skip counting strip
+      const skipStrip = document.getElementById('skipStrip');
+      skipStrip.innerHTML = '';
+      for (let step = 1; step <= 10; step++) {
+        const val = step * selectedCol;
+        const pill = document.createElement('span');
+        pill.className = 'skip-pill' + (step === selectedRow ? ' target' : '');
+        pill.textContent = val;
+        skipStrip.appendChild(pill);
+      }
+    }
+
+    // Filter Chips
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.filter;
+        if (currentFilter !== 'all') {
+          selectedRow = Number(currentFilter);
+          renderArray();
+        }
+        renderGrid();
       });
     });
+
+    // Shape Picker
+    document.querySelectorAll('.shape-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentShape = btn.dataset.shape;
+        playTone(520, 0.08);
+        renderArray();
+      });
+    });
+
+    // Mode Tabs
+    const tabExplore = document.getElementById('tabExplore');
+    const tabQuiz = document.getElementById('tabQuiz');
+    const explorerView = document.getElementById('explorerView');
+    const quizView = document.getElementById('quizView');
+
+    tabExplore.addEventListener('click', () => {
+      tabExplore.classList.add('active');
+      tabExplore.setAttribute('aria-selected', 'true');
+      tabQuiz.classList.remove('active');
+      tabQuiz.setAttribute('aria-selected', 'false');
+      explorerView.style.display = 'grid';
+      quizView.classList.remove('active');
+    });
+
+    tabQuiz.addEventListener('click', () => {
+      tabQuiz.classList.add('active');
+      tabQuiz.setAttribute('aria-selected', 'true');
+      tabExplore.classList.remove('active');
+      tabExplore.setAttribute('aria-selected', 'false');
+      explorerView.style.display = 'none';
+      quizView.classList.add('active');
+      nextQuizQuestion();
+    });
+
+    // Quiz Logic
+    function nextQuizQuestion() {
+      quizA = Math.floor(Math.random() * 10) + 1;
+      quizB = Math.floor(Math.random() * 10) + 1;
+      const correct = quizA * quizB;
+
+      document.getElementById('quizQuestion').textContent = `${quizA} × ${quizB} = ?`;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizHintStage').style.display = 'none';
+
+      const choices = new Set([correct]);
+      while (choices.size < 4) {
+        const offset = (Math.floor(Math.random() * 5) + 1) * (Math.random() > 0.5 ? 1 : -1);
+        const candidate = correct + offset;
+        if (candidate > 0 && candidate <= 100) choices.add(candidate);
+      }
+
+      const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+
+      shuffled.forEach(num => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-choice';
+        btn.textContent = num;
+        btn.addEventListener('click', () => {
+          if (num === correct) {
+            btn.classList.add('correct');
+            stars += 1;
+            streak += 1;
+            document.getElementById('starCount').textContent = stars;
+            document.getElementById('streakCount').textContent = streak;
+            document.getElementById('quizFeedback').textContent = `Spot on! ${quizA} × ${quizB} = ${correct}.`;
+            playTone(660, 0.18, 'triangle');
+            setTimeout(nextQuizQuestion, 1100);
+          } else {
+            btn.classList.add('wrong');
+            streak = 0;
+            document.getElementById('streakCount').textContent = streak;
+            document.getElementById('quizFeedback').textContent = `Not quite—try another answer or tap "Show Visual Hint".`;
+            playTone(220, 0.18, 'sawtooth');
+          }
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    document.getElementById('quizHintBtn').addEventListener('click', () => {
+      const hintStage = document.getElementById('quizHintStage');
+      hintStage.style.display = 'flex';
+      hintStage.innerHTML = '';
+      for (let r = 1; r <= quizA; r++) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'array-row';
+        rowDiv.innerHTML = `<span class="row-tag">Row ${r}:</span>` + SHAPES.star.repeat(quizB);
+        hintStage.appendChild(rowDiv);
+      }
+    });
+
+    // Unified Header Accessibility & Sound Controls
+    document.getElementById('soundToggle').addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      this.setAttribute('aria-pressed', String(soundEnabled));
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound On' : 'Muted';
+    });
+
+    document.getElementById('textScaleBtn').addEventListener('click', function () {
+      const active = document.documentElement.classList.toggle('large-text');
+      this.setAttribute('aria-pressed', String(active));
+    });
+
+    document.getElementById('contrastBtn').addEventListener('click', function () {
+      const active = document.documentElement.classList.toggle('high-contrast');
+      this.setAttribute('aria-pressed', String(active));
+    });
+
+    // Init
+    renderGrid();
+    renderArray();
   </script>
 </body>
 </html>

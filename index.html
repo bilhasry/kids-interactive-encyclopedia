@@ -136,6 +136,9 @@
         <a href="#curiosity-compass" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
           Explore Worlds
         </a>
+        <a href="#adventures-library" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
+          Topic Library
+        </a>
         <a href="#live-sandbox" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
           Live Preview
         </a>
@@ -273,10 +276,70 @@
                 <!-- Options generated via JS -->
               </div>
               <div id="realm-quiz-feedback" class="mt-3 text-sm sm:text-base font-bold text-slate-950 hidden" role="status"></div>
-            </div>
+          </div>
 
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- 2.5 DYNAMIC INTERACTIVE ADVENTURES LIBRARY (READS FROM ./topics/pages.json) -->
+    <section id="adventures-library" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" aria-labelledby="library-heading">
+      <div class="bg-white rounded-3xl border-2 border-slate-900 p-5 sm:p-8 surface-card">
+        
+        <!-- Library Header & Status Badge -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 mb-6 border-b-2 border-slate-200">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="inline-block px-3.5 py-1.5 rounded-xl bg-blue-100 text-blue-950 border-2 border-blue-800 font-bold text-xs uppercase tracking-wider">
+                Interactive Modules Directory
+              </span>
+              <span id="library-source-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-slate-900 border border-slate-400 font-bold text-xs">
+                <span class="w-2 h-2 rounded-full bg-amber-600 inline-block" aria-hidden="true"></span>
+                <span>Loading ./topics/pages.json...</span>
+              </span>
+            </div>
+            <h2 id="library-heading" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight mb-2">
+              Interactive Adventures Library
+            </h2>
+            <p class="text-lg text-slate-800 leading-relaxed">
+              Launch standalone interactive lessons and visual sandboxes stored in your <code class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-bold text-sm text-slate-950">/topics</code> folder.
+            </p>
+          </div>
+
+          <!-- GitHub Pages Folder Setup Guide Trigger -->
+          <button id="btn-open-setup-modal" type="button"
+            class="min-h-[48px] px-4 py-2.5 rounded-xl bg-[#FAF8F5] hover:bg-amber-100 text-slate-950 font-display font-extrabold text-sm border-2 border-slate-900 inline-flex items-center gap-2 self-start lg:self-end transition-colors">
+            <svg class="w-5 h-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              <line x1="12" y1="11" x2="12" y2="17"/>
+              <line x1="9" y1="14" x2="15" y2="14"/>
+            </svg>
+            <span>Folder Setup Guide</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills & Search Bar -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
+          <div id="library-category-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Interactive Adventures by Category">
+            <!-- Category pills injected dynamically -->
+          </div>
+
+          <div class="relative min-w-[260px] sm:min-w-[300px]">
+            <label for="library-search-input" class="sr-only">Search interactive adventures</label>
+            <svg class="w-5 h-5 text-slate-700 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="library-search-input" type="search" placeholder="Search adventures..."
+              class="w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-xl bg-[#FAF8F5] border-2 border-slate-900 font-bold text-slate-950 placeholder:text-slate-600 focus:bg-white transition-colors" />
+          </div>
+        </div>
+
+        <!-- Dynamic Cards Grid -->
+        <div id="topic-listing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite">
+          <!-- Cards populated from ./topics/pages.json or fallback catalog -->
+        </div>
+
       </div>
     </section>
 
@@ -777,6 +840,65 @@
     </div>
   </div>
 
+  <!-- GITHUB PAGES FOLDER SETUP GUIDE MODAL -->
+  <div id="setup-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="setup-modal-heading">
+    <div class="bg-[#FAF8F5] rounded-3xl border-2 border-slate-950 max-w-2xl w-full p-5 sm:p-8 shadow-2xl my-auto">
+      <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b-2 border-slate-300">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">GitHub Pages Auto-Listing</span>
+          <h3 id="setup-modal-heading" class="font-display font-extrabold text-2xl text-slate-950">
+            How /topics/pages.json Works
+          </h3>
+        </div>
+        <button id="btn-close-setup-modal" type="button" aria-label="Close Folder Setup Guide"
+          class="min-w-[48px] min-h-[48px] rounded-xl bg-white hover:bg-rose-100 text-slate-950 border-2 border-slate-900 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-base text-slate-900">
+        <p class="leading-relaxed">
+          This section automatically reads <code class="px-2 py-0.5 rounded bg-white border border-slate-400 font-bold text-sm">./topics/pages.json</code> whenever your site loads on <code class="px-2 py-0.5 rounded bg-white border border-slate-400 font-bold text-sm">github.io</code>.
+        </p>
+
+        <div class="bg-white rounded-2xl p-4 border-2 border-slate-900">
+          <p class="font-display font-extrabold text-sm text-slate-950 mb-2">
+            1. Add these meta tags to any new HTML file in <code class="text-blue-700">/topics/</code>:
+          </p>
+          <pre id="meta-snippet-box" class="bg-slate-950 text-amber-200 p-3.5 rounded-xl text-xs sm:text-sm overflow-x-auto font-mono leading-relaxed">&lt;title&gt;Times Table Adventure (1–10)&lt;/title&gt;
+&lt;meta name="description" content="Interactive 1-10 grid, visual array builder, and quiz mode."&gt;
+&lt;meta name="category" content="Math &amp; Logic"&gt;</pre>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border-2 border-slate-900">
+          <p class="font-display font-extrabold text-sm text-slate-950 mb-2">
+            2. Sample <code class="text-blue-700">topics/pages.json</code> structure:
+          </p>
+          <pre id="json-snippet-box" class="bg-slate-950 text-emerald-300 p-3.5 rounded-xl text-xs sm:text-sm overflow-x-auto font-mono leading-relaxed">[
+  {
+    "file": "topics/multiplication.html",
+    "title": "Times Table Adventure (1–10)",
+    "description": "Interactive 1-10 multiplication grid, visual array builder, and quiz challenge.",
+    "category": "Math & Logic"
+  }
+]</pre>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <button id="btn-copy-json-schema" type="button"
+          class="min-h-[48px] px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-sm border-2 border-slate-950 flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copy-json-label">Copy pages.json Template</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /**
      * WonderPedia Interactive Landing Page Logic
@@ -1253,12 +1375,196 @@
       }
     };
 
+    // --- 5. DATA: FALLBACK CATALOG FOR ./topics/pages.json ---
+    const fallbackAdventuresCatalog = [
+      {
+        file: 'topics/multiplication.html',
+        title: 'Times Table Adventure (1–10)',
+        description: 'Interactive 1×1 to 10×10 multiplication grid with an animated visual array graphic builder, skip-counting strips, and a star-earning quiz mode.',
+        category: 'Math & Logic',
+        ageRange: 'Ages 6–10',
+        isStarterPreview: false
+      },
+      {
+        file: '#live-sandbox',
+        title: 'Arabian Oryx & Desert Survival',
+        description: 'Explore interactive anatomy hotspots and discover how desert wildlife conserves moisture in extreme heat.',
+        category: 'Nature & Ecology',
+        ageRange: 'Ages 6–12',
+        isStarterPreview: true
+      },
+      {
+        file: '#live-sandbox',
+        title: 'How Rockets Escape Earth’s Gravity',
+        description: 'Inspect multi-stage rocket propulsion, payload fairings, and Newton’s action-reaction thrust physics.',
+        category: 'Space & Science',
+        ageRange: 'Ages 8–12',
+        isStarterPreview: true
+      }
+    ];
+
     // --- STATE ---
     let currentRealmId = 'space';
     let currentArticleKey = 'oryx';
     let currentPinIndex = 0;
     let currentLadderStep = 'why';
     let isSpeaking = false;
+    let loadedAdventures = [];
+    let activeLibraryCategory = 'All Adventures';
+    let librarySearchQuery = '';
+
+    // --- HELPER: VECTOR ICON FOR TOPIC CATEGORY ---
+    function getCategoryVectorIcon(category) {
+      const cat = (category || '').toLowerCase();
+      if (cat.includes('math') || cat.includes('logic') || cat.includes('code')) {
+        return `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        </svg>`;
+      }
+      if (cat.includes('space') || cat.includes('science') || cat.includes('physics')) {
+        return `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-22 12 12)"/>
+        </svg>`;
+      }
+      return `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+      </svg>`;
+    }
+
+    // --- DYNAMIC TOPIC LIBRARY LOADER (./topics/pages.json) ---
+    async function initAdventuresLibrary() {
+      const statusBadge = document.getElementById('library-source-badge');
+      try {
+        const response = await fetch('./topics/pages.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error('pages.json not found');
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error('Empty manifest');
+
+        loadedAdventures = data.map(item => ({
+          file: item.file || '#',
+          title: item.title || 'Untitled Adventure',
+          description: item.description || 'Explore this interactive module in WonderPedia.',
+          category: item.category || 'Interactive Module',
+          ageRange: item.ageRange || 'Ages 6–12',
+          isStarterPreview: false
+        }));
+
+        statusBadge.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-700 inline-block" aria-hidden="true"></span>
+          <span>Live Synced: ./topics/pages.json (${loadedAdventures.length} modules)</span>
+        `;
+      } catch (err) {
+        loadedAdventures = fallbackAdventuresCatalog;
+        statusBadge.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-700 inline-block" aria-hidden="true"></span>
+          <span>Preview Mode (Auto-syncs ./topics/pages.json on GitHub Pages)</span>
+        `;
+      }
+
+      renderLibraryCategoryFilters();
+      renderLibraryCards();
+    }
+
+    function renderLibraryCategoryFilters() {
+      const filterContainer = document.getElementById('library-category-filters');
+      filterContainer.innerHTML = '';
+
+      const categories = ['All Adventures', ...new Set(loadedAdventures.map(item => item.category))];
+      categories.forEach(cat => {
+        const isSelected = cat === activeLibraryCategory;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.textContent = cat;
+        btn.className = isSelected
+          ? 'min-h-[48px] px-4 py-2 rounded-xl font-display font-extrabold text-sm border-2 border-slate-950 bg-slate-950 text-white shadow-[0_3px_0_#1D4ED8] transition-all'
+          : 'min-h-[48px] px-4 py-2 rounded-xl font-display font-extrabold text-sm border-2 border-slate-900 bg-[#FAF8F5] hover:bg-amber-100 text-slate-950 transition-all';
+
+        btn.addEventListener('click', () => {
+          activeLibraryCategory = cat;
+          renderLibraryCategoryFilters();
+          renderLibraryCards();
+        });
+        filterContainer.appendChild(btn);
+      });
+    }
+
+    function renderLibraryCards() {
+      const grid = document.getElementById('topic-listing-grid');
+      grid.innerHTML = '';
+
+      const query = librarySearchQuery.trim().toLowerCase();
+      const filtered = loadedAdventures.filter(item => {
+        const matchesCat = activeLibraryCategory === 'All Adventures' || item.category === activeLibraryCategory;
+        const matchesQuery = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-[#FAF8F5] rounded-2xl border-2 border-slate-900 p-8 text-center">
+            <p class="font-display font-extrabold text-xl text-slate-950 mb-1">No matching adventures found</p>
+            <p class="text-base text-slate-700">Try clearing your search filter or selecting "All Adventures".</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const href = item.file.startsWith('#') || item.file.startsWith('http') || item.file.startsWith('./')
+          ? item.file
+          : `./${item.file}`;
+
+        const card = document.createElement('article');
+        card.className = 'bg-[#FAF8F5] rounded-2xl border-2 border-slate-900 p-5 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-950 border border-amber-800 font-bold text-xs uppercase tracking-wider">
+                ${item.category}
+              </span>
+              <span class="text-xs font-bold text-slate-700">
+                ${item.ageRange || 'Ages 6–12'}
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3 mb-2.5">
+              <div class="w-11 h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0 border-2 border-slate-950">
+                ${getCategoryVectorIcon(item.category)}
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-slate-950 leading-snug">
+                ${item.title}
+              </h3>
+            </div>
+
+            <p class="text-base text-slate-800 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t-2 border-slate-200 flex items-center justify-between gap-3">
+            <span class="text-xs font-mono font-bold text-slate-700 truncate max-w-[170px]" title="${item.file}">
+              ${item.file}
+            </span>
+            <a href="${href}"
+              class="min-h-[48px] px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-display font-extrabold text-sm border-2 border-slate-950 shadow-[0_3px_0_#0F172A] inline-flex items-center gap-2 shrink-0 transition-all">
+              <span>${item.isStarterPreview ? 'Jump to Preview' : 'Launch Module'}</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
 
     // --- INITIALIZE CURIOSITY COMPASS ---
     function renderRealmButtons() {
@@ -1527,8 +1833,45 @@
     document.addEventListener('DOMContentLoaded', () => {
       renderRealmButtons();
       renderRealmPreview();
+      initAdventuresLibrary();
       renderSandboxArticle();
       selectAgeBand('6-8');
+
+      // Library Search Input
+      document.getElementById('library-search-input').addEventListener('input', e => {
+        librarySearchQuery = e.target.value;
+        renderLibraryCards();
+      });
+
+      // Setup Guide Modal Controls
+      const setupModal = document.getElementById('setup-guide-modal');
+      document.getElementById('btn-open-setup-modal').addEventListener('click', () => {
+        setupModal.classList.remove('hidden');
+        setupModal.classList.add('flex');
+      });
+      document.getElementById('btn-close-setup-modal').addEventListener('click', () => {
+        setupModal.classList.add('hidden');
+        setupModal.classList.remove('flex');
+      });
+      setupModal.addEventListener('click', e => {
+        if (e.target === setupModal) {
+          setupModal.classList.add('hidden');
+          setupModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('btn-copy-json-schema').addEventListener('click', () => {
+        const jsonText = document.getElementById('json-snippet-box').textContent;
+        const tempArea = document.createElement('textarea');
+        tempArea.value = jsonText;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        const label = document.getElementById('copy-json-label');
+        label.textContent = 'Copied pages.json Template!';
+        setTimeout(() => { label.textContent = 'Copy pages.json Template'; }, 2000);
+      });
 
       // Accessibility Toggles
       document.getElementById('btn-toggle-text').addEventListener('click', function () {
@@ -1630,6 +1973,10 @@
       });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        if (e.key === 'Escape' && !setupModal.classList.contains('hidden')) {
+          setupModal.classList.add('hidden');
+          setupModal.classList.remove('flex');
+        }
       });
 
       document.getElementById('select-interest').addEventListener('change', updateGeneratedCard);

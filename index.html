@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderPedia | Curiosity-Driven Interactive Encyclopedia for Kids (Ages 6–12)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans (Display) + Atkinson Hyperlegible (AAA Accessibility Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --ink-navy: #0F172A;
+      --accent-cobalt: #1D4ED8;
+      --accent-coral: #BE123C;
+      --accent-emerald: #047857;
+      --accent-amber: #B45309;
+    }
+
+    body {
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-navy);
+      background-image:
+        radial-gradient(#E2DDD5 1.25px, transparent 1.25px);
+      background-size: 28px 28px;
+      transition: background-color 0.25s ease, color 0.25s ease, font-size 0.2s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* High Contrast & Large Text Accessibility Modes */
+    body.large-text {
+      font-size: 1.15rem;
+    }
+
+    body.high-contrast {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+      color: #000000 !important;
+    }
+
+    body.high-contrast .surface-card {
+      background-color: #FFFFFF !important;
+      border-color: #000000 !important;
+      box-shadow: 4px 4px 0px #000000 !important;
+    }
+
+    /* Tactile Storybook Card Shadow */
+    .surface-card {
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    /* Focus Ring for WCAG AAA Keyboard Navigation */
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid #1D4ED8;
+      outline-offset: 3px;
+    }
+
+    /* Pulsing SVG Diagram Hotspot */
+    @keyframes hotspotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .hotspot-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: hotspotPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Soundwave Equalizer Bars for Read-Aloud */
+    @keyframes waveBar {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    .speaking .wave-bar-1 { animation: waveBar 0.55s ease-in-out infinite; }
+    .speaking .wave-bar-2 { animation: waveBar 0.55s ease-in-out 0.15s infinite; }
+    .speaking .wave-bar-3 { animation: waveBar 0.55s ease-in-out 0.3s infinite; }
+
+    /* Print Styles for Curiosity Starter Card */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-card-area, #printable-card-area * {
+        visibility: visible;
+      }
+      #printable-card-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 3px solid #0F172A !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-950">
+
+  <!-- Skip to Main Content Link (WCAG AAA) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-slate-900 focus:text-white focus:px-5 focus:py-3 focus:rounded-xl focus:font-bold">
+    Skip to main content
+  </a>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b-2 border-slate-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand Logo (Custom Compass + Open Book Vector Emblem) -->
+      <a href="#" class="flex items-center gap-3 min-h-[48px] group" aria-label="WonderPedia Home">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-300 flex items-center justify-center border-2 border-slate-900 group-hover:bg-blue-700 transition-colors">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="16" cy="16" r="12"/>
+            <polygon points="20.5,11.5 18,18 11.5,20.5 14,14" fill="currentColor" stroke="none"/>
+            <circle cx="16" cy="16" r="1.5" fill="#0F172A"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-950 block leading-none">
+            Wonder<span class="text-blue-700">Pedia</span>
+          </span>
+          <span class="text-xs font-bold tracking-wider uppercase text-slate-700">CuriousMinds Encyclopedia</span>
+        </div>
+      </a>
+
+      <!-- Desktop Section Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2">
+        <a href="#curiosity-compass" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
+          Explore Worlds
+        </a>
+        <a href="#live-sandbox" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
+          Live Preview
+        </a>
+        <a href="#curiosity-loop" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
+          Curiosity Loop
+        </a>
+        <a href="#for-parents" class="px-4 py-3 min-h-[48px] inline-flex items-center rounded-xl font-bold text-slate-900 hover:bg-amber-100 transition-colors">
+          For Parents
+        </a>
+      </nav>
+
+      <!-- Accessibility Toggles & Primary CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Font Size Toggle -->
+        <button id="btn-toggle-text" type="button" aria-pressed="false" aria-label="Toggle Larger Reading Text"
+          class="min-w-[48px] min-h-[48px] px-3 rounded-xl border-2 border-slate-900 bg-white hover:bg-slate-100 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" y1="20" x2="15" y2="20"/>
+            <line x1="12" y1="4" x2="12" y2="20"/>
+          </svg>
+          <span class="hidden sm:inline">Text+</span>
+        </button>
+
+        <!-- High Contrast Toggle -->
+        <button id="btn-toggle-contrast" type="button" aria-pressed="false" aria-label="Toggle High Contrast Mode"
+          class="min-w-[48px] min-h-[48px] px-3 rounded-xl border-2 border-slate-900 bg-white hover:bg-slate-100 text-slate-950 font-display font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+          </svg>
+          <span class="hidden sm:inline">Contrast</span>
+        </button>
+
+        <!-- Start Exploring CTA -->
+        <button id="btn-open-card-modal-top" type="button"
+          class="min-h-[48px] px-4 sm:px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-sm sm:text-base border-2 border-slate-950 shadow-[0_3px_0_#0F172A] active:translate-y-0.5 transition-all flex items-center gap-2">
+          <span>Start Exploring</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- 2. HERO SECTION WITH INTERACTIVE CURIOSITY COMPASS -->
+    <section id="curiosity-compass" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Left Column: Purpose-Driven Headline & Realm Selector -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2.5 self-start px-4 py-2 rounded-full bg-emerald-100 border-2 border-emerald-800 text-emerald-950 font-bold text-sm">
+            <svg class="w-4 h-4 text-emerald-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Built for Curious Minds Ages 6–12 • Zero Algorithmic Feeds</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-950 leading-[1.12] tracking-tight">
+            Turn Passive Screen Time into <span class="text-blue-700 underline decoration-amber-400 decoration-4 underline-offset-4">Real-World Wonder.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-800 leading-relaxed max-w-2xl">
+            No endless scrolling or manipulative reward loops. WonderPedia sparks genuine questions through interactive diagrams—then sends kids outside to test what they discovered.
+          </p>
+
+          <!-- Interactive 6-Realm Curiosity Wheel / Selector Grid -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-slate-900 surface-card">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display font-bold text-base sm:text-lg text-slate-950 flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                </svg>
+                <span>Choose a Realm on the Curiosity Compass:</span>
+              </h2>
+            </div>
+
+            <div id="realm-buttons-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Encyclopedia Realms">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Realm Preview Card & Mini-Challenge -->
+        <div class="lg:col-span-6">
+          <article id="realm-preview-card" class="bg-white rounded-3xl border-2 border-slate-900 p-5 sm:p-7 surface-card flex flex-col gap-5" aria-live="polite">
+            
+            <!-- Header Badge & Title -->
+            <div class="flex items-start justify-between gap-4 border-b-2 border-slate-200 pb-4">
+              <div>
+                <span id="realm-category-tag" class="inline-block px-3 py-1 rounded-lg bg-blue-100 text-blue-950 font-bold text-xs uppercase tracking-wider mb-2 border border-blue-800">
+                  Space & Cosmos
+                </span>
+                <h3 id="realm-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950">
+                  Why Does Saturn Have Rings?
+                </h3>
+              </div>
+              <div id="realm-header-icon" class="w-14 h-14 rounded-2xl bg-blue-700 text-white flex items-center justify-center shrink-0 border-2 border-slate-950">
+                <!-- Dynamic SVG icon -->
+              </div>
+            </div>
+
+            <!-- Custom "Did You Know?" SVG Diagram Container -->
+            <div class="bg-slate-950 rounded-2xl p-4 sm:p-5 border-2 border-slate-900 text-white">
+              <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+                <span>Interactive Visual Diagram</span>
+                <span id="realm-diagram-caption">Scale & Composition</span>
+              </div>
+              <div id="realm-svg-stage" class="w-full h-44 sm:h-48 flex items-center justify-center">
+                <!-- Dynamic crisp vector illustration -->
+              </div>
+            </div>
+
+            <!-- Clear Accessible Explanation -->
+            <p id="realm-fact-text" class="text-base sm:text-lg text-slate-900 leading-relaxed">
+              Saturn’s rings are not solid hoops! They are made of billions of tumbling chunks of water ice and rocky dust—some as tiny as a grain of sugar and others as big as a house.
+            </p>
+
+            <!-- Interactive 1-Question Mini-Challenge -->
+            <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-800">
+              <p class="font-display font-bold text-sm uppercase tracking-wider text-amber-950 mb-1 flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Quick Curiosity Check</span>
+              </p>
+              <p id="realm-quiz-question" class="font-bold text-base sm:text-lg text-slate-950 mb-3">
+                What are Saturn’s famous rings mostly made of?
+              </p>
+              <div id="realm-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Options generated via JS -->
+              </div>
+              <div id="realm-quiz-feedback" class="mt-3 text-sm sm:text-base font-bold text-slate-950 hidden" role="status"></div>
+            </div>
+
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE "PEEK INSIDE THE ENCYCLOPEDIA" LIVE SANDBOX -->
+    <section id="live-sandbox" class="bg-white border-y-2 border-slate-900 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="max-w-3xl mb-8 sm:mb-10">
+          <span class="inline-block px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-950 border-2 border-rose-800 font-bold text-xs uppercase tracking-wider mb-3">
+            Live Interactive Sandbox
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight mb-3">
+            Peek Inside an Encyclopedia Entry
+          </h2>
+          <p class="text-lg text-slate-800 leading-relaxed">
+            Tap the glowing hotspots on the diagram, climb the 3-step Curiosity Ladder, listen with the Read-Aloud synthesizer, and unlock an offline family quest.
+          </p>
+        </div>
+
+        <!-- Article Switcher Tabs (3 Rich Interactive Entries) -->
+        <div class="flex flex-wrap gap-3 mb-6" role="tablist" aria-label="Sample Encyclopedia Entries">
+          <button type="button" data-article="oryx" role="tab" aria-selected="true"
+            class="article-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-bold text-base border-2 border-slate-950 bg-slate-950 text-white shadow-[0_3px_0_#1D4ED8] flex items-center gap-2.5 transition-all">
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+            </svg>
+            <span>The Arabian Oryx & Desert Survival</span>
+          </button>
+
+          <button type="button" data-article="rocket" role="tab" aria-selected="false"
+            class="article-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-bold text-base border-2 border-slate-900 bg-[#FAF8F5] hover:bg-amber-100 text-slate-950 flex items-center gap-2.5 transition-all">
+            <svg class="w-5 h-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            </svg>
+            <span>How Rockets Escape Earth's Gravity</span>
+          </button>
+
+          <button type="button" data-article="ocean" role="tab" aria-selected="false"
+            class="article-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-bold text-base border-2 border-slate-900 bg-[#FAF8F5] hover:bg-amber-100 text-slate-950 flex items-center gap-2.5 transition-all">
+            <svg class="w-5 h-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+              <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+              <circle cx="12" cy="7" r="3"/>
+            </svg>
+            <span>Bioluminescence in the Deep Sea</span>
+          </button>
+        </div>
+
+        <!-- Sandbox Main Workspace -->
+        <div class="bg-[#FAF8F5] rounded-3xl border-2 border-slate-900 p-5 sm:p-8 surface-card">
+          
+          <!-- Entry Title + Audio Read-Aloud Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b-2 border-slate-300">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span id="sandbox-domain" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-950 border border-emerald-800 font-bold text-xs uppercase tracking-wider">
+                  Wildlife & Desert Ecology
+                </span>
+                <span id="sandbox-pronounce" class="text-sm font-bold text-slate-700">
+                  Pronunciation: uh-RAY-bee-un OR-iks
+                </span>
+              </div>
+              <h3 id="sandbox-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950">
+                The Arabian Oryx: Master of the Dunes
+              </h3>
+            </div>
+
+            <!-- Web Speech API Read-Aloud Button -->
+            <button id="btn-read-aloud" type="button" aria-pressed="false"
+              class="min-h-[52px] px-5 py-3 rounded-2xl bg-amber-300 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-base border-2 border-slate-950 shadow-[0_3px_0_#0F172A] flex items-center gap-3 transition-all">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span id="read-aloud-label">Listen to Entry</span>
+              <!-- Soundwave Indicator -->
+              <span id="soundwave-bars" class="inline-flex items-end gap-1 h-5" aria-hidden="true">
+                <span class="wave-bar-1 w-1 h-2 bg-slate-950 rounded-full"></span>
+                <span class="wave-bar-2 w-1 h-4 bg-slate-950 rounded-full"></span>
+                <span class="wave-bar-3 w-1 h-2.5 bg-slate-950 rounded-full"></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Two-Column Interactive Diagram + Curiosity Ladder -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            
+            <!-- Left: Interactive SVG Diagram with Clickable Hotspots (6 cols) -->
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <div class="bg-slate-950 rounded-2xl p-4 sm:p-5 border-2 border-slate-900">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+                  <span>Interactive Anatomy & Science Diagram</span>
+                  <span>Tap Numbered Pins (1–3)</span>
+                </div>
+                <div id="sandbox-diagram-container" class="w-full">
+                  <!-- Interactive SVG with clickable hotspot buttons rendered here -->
+                </div>
+              </div>
+
+              <!-- Hotspot Pop-Out Annotation Box -->
+              <div id="hotspot-annotation-box" class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-blue-800 shadow-sm" aria-live="polite">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span id="hotspot-badge" class="px-2.5 py-0.5 rounded-md bg-blue-700 text-white font-display font-bold text-xs uppercase">
+                    Pin 1 of 3
+                  </span>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-pin="0" class="pin-selector-btn min-w-[40px] min-h-[40px] rounded-lg font-display font-extrabold text-sm border-2 border-slate-900 bg-blue-700 text-white">1</button>
+                    <button type="button" data-pin="1" class="pin-selector-btn min-w-[40px] min-h-[40px] rounded-lg font-display font-extrabold text-sm border-2 border-slate-900 bg-white text-slate-950">2</button>
+                    <button type="button" data-pin="2" class="pin-selector-btn min-w-[40px] min-h-[40px] rounded-lg font-display font-extrabold text-sm border-2 border-slate-900 bg-white text-slate-950">3</button>
+                  </div>
+                </div>
+                <h4 id="hotspot-title" class="font-display font-extrabold text-lg sm:text-xl text-slate-950 mb-1">
+                  Heat-Reflecting White Coat
+                </h4>
+                <p id="hotspot-desc" class="text-base text-slate-800 leading-relaxed">
+                  Bright white fur bounces harsh desert sunlight away from the body during 45°C summer afternoons, while dark legs absorb warmth on chilly desert mornings.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: 3-Step Curiosity Ladder + Hands-On Offline Quest (6 cols) -->
+            <div class="lg:col-span-6 flex flex-col gap-5">
+              
+              <!-- 3-Step Curiosity Ladder Tabs ("Why? -> How? -> Try It!") -->
+              <div class="bg-white rounded-2xl border-2 border-slate-900 p-4 sm:p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
+                  Climb the 3-Step Curiosity Ladder:
+                </p>
+                <div class="grid grid-cols-3 gap-2 mb-4" role="tablist" aria-label="Curiosity Ladder Steps">
+                  <button type="button" data-step="why" role="tab" aria-selected="true"
+                    class="ladder-tab min-h-[48px] px-3 py-2 rounded-xl font-display font-extrabold text-sm sm:text-base border-2 border-slate-950 bg-blue-700 text-white transition-colors">
+                    1. Why?
+                  </button>
+                  <button type="button" data-step="how" role="tab" aria-selected="false"
+                    class="ladder-tab min-h-[48px] px-3 py-2 rounded-xl font-display font-extrabold text-sm sm:text-base border-2 border-slate-900 bg-slate-100 text-slate-950 hover:bg-amber-100 transition-colors">
+                    2. How?
+                  </button>
+                  <button type="button" data-step="try" role="tab" aria-selected="false"
+                    class="ladder-tab min-h-[48px] px-3 py-2 rounded-xl font-display font-extrabold text-sm sm:text-base border-2 border-slate-900 bg-slate-100 text-slate-950 hover:bg-amber-100 transition-colors">
+                    3. Try It!
+                  </button>
+                </div>
+
+                <div class="bg-[#FAF8F5] rounded-xl p-4 border-2 border-slate-200 min-h-[135px]" aria-live="polite">
+                  <h4 id="ladder-step-heading" class="font-display font-extrabold text-lg text-blue-800 mb-1.5">
+                    Why can an Arabian Oryx survive weeks without drinking water?
+                  </h4>
+                  <p id="ladder-step-body" class="text-base text-slate-900 leading-relaxed">
+                    In arid desert dunes where rain rarely falls, surface water disappears fast. The Arabian Oryx evolved to harvest moisture directly from desert grasses, roots, and early-morning dew drops on leaves.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Hands-On Offline Quest Prompt Card -->
+              <div class="bg-emerald-50 rounded-2xl border-2 border-emerald-900 p-5">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-800 text-white flex items-center justify-center shrink-0 border-2 border-slate-950">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <path d="m9 15 2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-800 text-white font-display font-bold text-xs uppercase tracking-wider mb-1">
+                      Screen-Off Real-World Mission
+                    </span>
+                    <h4 id="offline-quest-title" class="font-display font-extrabold text-lg sm:text-xl text-slate-950 mb-1">
+                      The Sunlight & Color Heat Test
+                    </h4>
+                    <p id="offline-quest-desc" class="text-base text-slate-900 leading-relaxed mb-3">
+                      Step outside or near a sunny window with one white sheet of paper and one black sheet of paper. Leave both in the sun for 5 minutes, then touch each one. Which stayed cooler—and why?
+                    </p>
+                    <button id="btn-accept-quest" type="button"
+                      class="min-h-[48px] px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-sm border-2 border-slate-950 inline-flex items-center gap-2 transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                      <span id="accept-quest-label">Mark Mission Ready for Today</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACTIVE CURIOSITY VS. PASSIVE SCROLLING (PARENT INTERACTIVE TOGGLE) -->
+    <section id="curiosity-loop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1.5 rounded-xl bg-blue-100 text-blue-950 border-2 border-blue-800 font-bold text-xs uppercase tracking-wider mb-3">
+          Beyond Extrinsic Reward Loops
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight mb-3">
+          Active Inquiry vs. Passive Screen Habits
+        </h2>
+        <p class="text-lg text-slate-800 leading-relaxed">
+          Toggle between standard entertainment apps and WonderPedia’s agency-first learning loop to see how curiosity replaces endless scrolling.
+        </p>
+
+        <!-- Interactive Mode Switcher Pill -->
+        <div class="mt-6 inline-flex p-1.5 rounded-2xl bg-white border-2 border-slate-900 surface-card" role="group" aria-label="Compare Screen Time Models">
+          <button id="btn-compare-active" type="button" aria-pressed="true"
+            class="min-h-[48px] px-5 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base bg-emerald-800 text-white transition-colors">
+            WonderPedia Active Loop
+          </button>
+          <button id="btn-compare-passive" type="button" aria-pressed="false"
+            class="min-h-[48px] px-5 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-100 transition-colors">
+            Passive Video & Quiz Apps
+          </button>
+        </div>
+      </div>
+
+      <!-- Comparison Display Panel -->
+      <div id="comparison-panel" class="bg-white rounded-3xl border-2 border-slate-900 p-6 sm:p-9 surface-card" aria-live="polite">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Step 1 -->
+          <div class="rounded-2xl p-5 bg-[#FAF8F5] border-2 border-slate-900 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span id="comp-step1-badge" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-950 border border-emerald-800 font-bold text-xs uppercase">
+                Step 1 • Spark
+              </span>
+              <svg class="w-6 h-6 text-emerald-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3 id="comp-step1-title" class="font-display font-extrabold text-xl text-slate-950">
+              Child-Led Questioning
+            </h3>
+            <p id="comp-step1-desc" class="text-base text-slate-800 leading-relaxed">
+              Kids follow their own interests across science, nature, and engineering instead of being pushed down an algorithmic autoplay queue.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-2xl p-5 bg-[#FAF8F5] border-2 border-slate-900 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span id="comp-step2-badge" class="px-3 py-1 rounded-lg bg-blue-100 text-blue-950 border border-blue-800 font-bold text-xs uppercase">
+                Step 2 • Explore
+              </span>
+              <svg class="w-6 h-6 text-blue-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/>
+              </svg>
+            </div>
+            <h3 id="comp-step2-title" class="font-display font-extrabold text-xl text-slate-950">
+              Visual Systems Thinking
+            </h3>
+            <p id="comp-step2-desc" class="text-base text-slate-800 leading-relaxed">
+              Interactive diagrams show how parts work together—building genuine mental models rather than memorizing multiple-choice trivia for points.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-2xl p-5 bg-[#FAF8F5] border-2 border-slate-900 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span id="comp-step3-badge" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-950 border border-amber-800 font-bold text-xs uppercase">
+                Step 3 • Real World
+              </span>
+              <svg class="w-6 h-6 text-amber-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 id="comp-step3-title" class="font-display font-extrabold text-xl text-slate-950">
+              Natural Screen-Off Transition
+            </h3>
+            <p id="comp-step3-desc" class="text-base text-slate-800 leading-relaxed">
+              Every entry concludes with an indoor or outdoor hands-on mission—giving kids a concrete reason to put the tablet down and explore.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Summary Metric Strip -->
+        <div id="comp-metric-banner" class="mt-6 rounded-2xl bg-emerald-900 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-7 h-7 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <p id="comp-metric-text" class="font-display font-bold text-base sm:text-lg">
+              Outcome: Intrinsic motivation that lasts—without daily screen-time battles.
+            </p>
+          </div>
+          <span id="comp-metric-tag" class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider">
+            15–25 Min Intentional Sessions
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AGE-BAND EXPLORER SELECTOR (AGES 6-8, 9-10, 11-12) -->
+    <section id="for-parents" class="bg-white border-t-2 border-slate-900 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 border-2 border-amber-800 font-bold text-xs uppercase tracking-wider mb-3">
+              Adaptive Depth • Zero Rigid Locks
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 tracking-tight mb-2">
+              Grows With Your Child’s Reading & Curiosity
+            </h2>
+            <p class="text-lg text-slate-800">
+              Kids can switch depth levels anytime—whether they want clear visual storytelling or deeper scientific mechanics.
+            </p>
+          </div>
+
+          <!-- Age Band Selector Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Select Age Band">
+            <button type="button" data-age="6-8" role="tab" aria-selected="true"
+              class="age-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-extrabold text-base border-2 border-slate-950 bg-blue-700 text-white shadow-[0_3px_0_#0F172A]">
+              Ages 6–8
+            </button>
+            <button type="button" data-age="9-10" role="tab" aria-selected="false"
+              class="age-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-extrabold text-base border-2 border-slate-900 bg-[#FAF8F5] text-slate-950 hover:bg-amber-100">
+              Ages 9–10
+            </button>
+            <button type="button" data-age="11-12" role="tab" aria-selected="false"
+              class="age-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-extrabold text-base border-2 border-slate-900 bg-[#FAF8F5] text-slate-950 hover:bg-amber-100">
+              Ages 11–12
+            </button>
+          </div>
+        </div>
+
+        <!-- Age Band Adaptive Preview Card -->
+        <div class="bg-[#FAF8F5] rounded-3xl border-2 border-slate-900 p-6 sm:p-8 surface-card grid grid-cols-1 lg:grid-cols-12 gap-6 items-center" aria-live="polite">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="age-badge" class="px-3.5 py-1 rounded-xl bg-blue-700 text-white font-display font-bold text-xs uppercase tracking-wider">
+                Early Explorers (Ages 6–8)
+              </span>
+              <span id="age-reading-level" class="text-sm font-bold text-slate-700">
+                Short sentences • Full audio narration • Sensory observation
+              </span>
+            </div>
+            <h3 id="age-sample-heading" class="font-display font-extrabold text-2xl text-slate-950">
+              Sample Passage: How Do Clouds Hold Rain?
+            </h3>
+            <blockquote id="age-sample-quote" class="bg-white rounded-2xl p-5 border-l-8 border-blue-700 border-y-2 border-r-2 border-slate-900 text-lg text-slate-900 leading-relaxed">
+              “A cloud looks like a fluffy pillow, but it is really made of millions of tiny water droplets floating in cool air. When those tiny drops bump together and grow heavy, gravity pulls them down as rain!”
+            </blockquote>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border-2 border-slate-900 flex flex-col gap-3.5">
+            <h4 class="font-display font-extrabold text-lg text-slate-950 border-b-2 border-slate-200 pb-2">
+              Included in This Band:
+            </h4>
+            <ul id="age-features-list" class="space-y-3 text-base text-slate-900">
+              <!-- Dynamic list items with vector checkmarks -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CALL-TO-ACTION BANNER & CURIOSITY STARTER CARD GENERATOR -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="bg-slate-950 text-white rounded-3xl p-7 sm:p-12 border-2 border-slate-900 shadow-[0_8px_0_#1D4ED8] flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-amber-300 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider mb-3">
+            Try It Right Now • No Sign-Up Required
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-3">
+            Generate Your First Printable Curiosity Card
+          </h2>
+          <p class="text-lg text-slate-200 leading-relaxed">
+            Pick your child’s favorite topic and where you are today—indoors, at a park, or looking at the night sky—to create an instant mini-encyclopedia challenge card.
+          </p>
+        </div>
+
+        <button id="btn-open-card-modal-bottom" type="button"
+          class="min-h-[56px] px-7 py-4 rounded-2xl bg-amber-300 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-lg border-2 border-white shadow-[0_4px_0_#B45309] shrink-0 flex items-center gap-3 transition-all">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/>
+          </svg>
+          <span>Create Curiosity Card</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t-2 border-slate-900 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <circle cx="16" cy="16" r="12"/><polygon points="20.5,11.5 18,18 11.5,20.5 14,14" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <span class="font-display font-extrabold text-lg text-slate-950">WonderPedia Encyclopedia</span>
+      </div>
+      <p class="text-sm font-bold text-slate-700 text-center sm:text-right">
+        Designed with WCAG AAA Accessibility • Atkinson Hyperlegible Typography • Zero Ads or Feeds
+      </p>
+    </div>
+  </footer>
+
+  <!-- CURIOSITY STARTER CARD GENERATOR MODAL -->
+  <div id="card-generator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="bg-[#FAF8F5] rounded-3xl border-2 border-slate-950 max-w-2xl w-full p-5 sm:p-8 shadow-2xl my-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b-2 border-slate-300">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Interactive Family Starter</span>
+          <h3 id="modal-heading" class="font-display font-extrabold text-2xl text-slate-950">
+            Build Your Curiosity Card
+          </h3>
+        </div>
+        <button id="btn-close-modal" type="button" aria-label="Close Curiosity Card Generator"
+          class="min-w-[48px] min-h-[48px] rounded-xl bg-white hover:bg-rose-100 text-slate-950 border-2 border-slate-900 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Generator Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label for="select-interest" class="block font-display font-bold text-sm text-slate-950 mb-1.5">
+            1. Pick a Curiosity Topic
+          </label>
+          <select id="select-interest" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-900 font-bold text-slate-950">
+            <option value="space">Space & Stargazing</option>
+            <option value="desert">Desert Wildlife & Plants</option>
+            <option value="engineering">Bridges, Forces & Machines</option>
+            <option value="ocean">Oceans & Water Physics</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="select-environment" class="block font-display font-bold text-sm text-slate-950 mb-1.5">
+            2. Where Are You Exploring?
+          </label>
+          <select id="select-environment" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-900 font-bold text-slate-950">
+            <option value="indoors">Indoors / Living Room</option>
+            <option value="park">Local Park or Garden</option>
+            <option value="night">Balcony / Night Sky</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Generated Printable Starter Card -->
+      <div id="printable-card-area" class="bg-white rounded-2xl border-2 border-slate-950 p-5 sm:p-6 mb-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 border-b-2 border-slate-200 pb-3 mb-3">
+          <span class="font-display font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-lg bg-amber-200 text-slate-950 border border-slate-900">
+            WonderPedia Field Card
+          </span>
+          <span id="generated-card-meta" class="text-xs font-bold text-slate-700 uppercase">
+            Space • Indoors
+          </span>
+        </div>
+
+        <h4 id="generated-card-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-950 mb-2">
+          Shadow Clock & Earth’s Spin
+        </h4>
+        <p id="generated-card-fact" class="text-base text-slate-800 leading-relaxed mb-4">
+          Even though we cannot feel Earth moving, our planet spins all the way around once every 24 hours—making shadows stretch and swing across the floor!
+        </p>
+
+        <div class="bg-emerald-50 rounded-xl p-4 border-2 border-emerald-800">
+          <p class="font-display font-extrabold text-xs uppercase tracking-wider text-emerald-950 mb-1">
+            Your 10-Minute Offline Mission:
+          </p>
+          <p id="generated-card-mission" class="font-bold text-base text-slate-950">
+            Place a tall cup or toy near a sunny window. Mark the tip of its shadow with a coin or sticky note. Come back in 20 minutes—how far did Earth’s spin move the shadow?
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <button id="btn-copy-card" type="button"
+          class="min-h-[48px] px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-display font-bold text-sm border-2 border-slate-900 flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copy-card-label">Copy Mission Text</span>
+        </button>
+
+        <button id="btn-print-card" type="button"
+          class="min-h-[48px] px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-sm border-2 border-slate-950 flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print Card</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /**
+     * WonderPedia Interactive Landing Page Logic
+     * Zero emojis, WCAG AAA accessible state updates, Web Speech API synthesis,
+     * Interactive SVG diagrams & Curiosity Card generator.
+     */
+
+    // --- 1. DATA: 6 CURIOSITY COMPASS REALMS ---
+    const realmsData = [
+      {
+        id: 'space',
+        label: 'Space & Cosmos',
+        accentBg: 'bg-blue-700',
+        tagBg: 'bg-blue-100 text-blue-950 border-blue-800',
+        title: 'Why Does Saturn Have Rings?',
+        caption: 'Ice & Rock Ring System',
+        fact: 'Saturn’s rings are not solid hoops! They are made of billions of tumbling chunks of water ice and rocky dust—some as tiny as a grain of sugar and others as big as a house.',
+        question: 'What are Saturn’s famous rings mostly made of?',
+        options: ['Chunks of water ice and rock', 'Solid gold and copper bands'],
+        correctIndex: 0,
+        explanation: 'Spot on! Sunlight reflects off billions of bright water-ice chunks, making the rings shine across space.',
+        iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-22 12 12)"/></svg>`,
+        diagramSvg: `
+          <svg class="w-full h-full max-h-44" viewBox="0 0 360 170" role="img" aria-label="Diagram of Saturn and its icy rings">
+            <circle cx="42" cy="30" r="2" fill="#FDE68A"/><circle cx="315" cy="28" r="2.5" fill="#FDE68A"/>
+            <circle cx="290" cy="140" r="2" fill="#BAE6FD"/><circle cx="65" cy="138" r="2.5" fill="#FFFFFF"/>
+            <ellipse cx="180" cy="85" rx="135" ry="34" transform="rotate(-14 180 85)" fill="none" stroke="#93C5FD" stroke-width="10" stroke-dasharray="6 4"/>
+            <ellipse cx="180" cy="85" rx="112" ry="26" transform="rotate(-14 180 85)" fill="none" stroke="#FDE68A" stroke-width="7"/>
+            <circle cx="180" cy="85" r="46" fill="#F59E0B" stroke="#FEF3C7" stroke-width="3"/>
+            <path d="M136 74 Q180 86 224 74" stroke="#B45309" stroke-width="4" fill="none"/>
+            <path d="M135 92 Q180 104 225 92" stroke="#D97706" stroke-width="4" fill="none"/>
+            <path d="M52 118 A135 34 -14 0 0 308 52" fill="none" stroke="#DBEAFE" stroke-width="8" stroke-linecap="round"/>
+            <text x="180" y="158" text-anchor="middle" fill="#FDE68A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">99% Pure Water Ice Particles Orbiting at 17 km/s</text>
+          </svg>`
+      },
+      {
+        id: 'ocean',
+        label: 'Deep Ocean',
+        accentBg: 'bg-cyan-800',
+        tagBg: 'bg-cyan-100 text-cyan-950 border-cyan-800',
+        title: 'How Do Whales Talk Across Oceans?',
+        caption: 'Low-Frequency Sound Waves',
+        fact: 'Sound travels more than four times faster in water than in air! Blue and humpback whales send deep, low-pitched songs that travel hundreds of kilometers through ocean currents.',
+        question: 'How fast does sound travel in ocean water compared to air?',
+        options: ['Over 4 times faster in water', 'Much slower in water'],
+        correctIndex: 0,
+        explanation: 'Correct! Because water molecules are packed closer together than air, sound waves zip right through.',
+        iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5 0"/><path d="M2 17c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 5-2.5 5 0"/></svg>`,
+        diagramSvg: `
+          <svg class="w-full h-full max-h-44" viewBox="0 0 360 170" role="img" aria-label="Diagram showing whale sound waves traveling through ocean water">
+            <path d="M45 90 Q85 52 135 76 Q165 90 185 72 L198 58 L194 84 L208 96 L184 94 Q145 118 85 112 Q55 108 45 90 Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="2.5"/>
+            <circle cx="72" cy="88" r="3" fill="#0F172A"/>
+            <path d="M218 65 Q235 85 218 105" fill="none" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M242 52 Q268 85 242 118" fill="none" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M268 38 Q305 85 268 132" fill="none" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="180" y="158" text-anchor="middle" fill="#BAE6FD" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Speed in Water: 1,480 m/s vs. Air: 343 m/s</text>
+          </svg>`
+      },
+      {
+        id: 'ancient',
+        label: 'Ancient Wonders',
+        accentBg: 'bg-amber-800',
+        tagBg: 'bg-amber-100 text-amber-950 border-amber-800',
+        title: 'How Did Ancient Builders Align Pyramids?',
+        caption: 'Star-Guided Geometry',
+        fact: 'Without magnetic compasses or computers, ancient Egyptian engineers aligned the Great Pyramid to true north within a fraction of a degree by tracking circumpolar stars in the night sky.',
+        question: 'What did ancient pyramid builders use to find true north?',
+        options: ['Tracking stars in the night sky', 'Satellite GPS signals'],
+        correctIndex: 0,
+        explanation: 'Yes! Careful night-sky observations let ancient architects lay out massive stone bases with astonishing precision.',
+        iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 3 2 20 22 20"/><line x1="12" y1="3" x2="15" y2="20"/></svg>`,
+        diagramSvg: `
+          <svg class="w-full h-full max-h-44" viewBox="0 0 360 170" role="img" aria-label="Diagram of Great Pyramid aligned with North Star sightline">
+            <polygon points="180,45 95,140 265,140" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2.5"/>
+            <polygon points="180,45 215,140 265,140" fill="#B45309"/>
+            <circle cx="180" cy="16" r="5" fill="#FDE68A"/>
+            <line x1="180" y1="22" x2="180" y2="45" stroke="#FDE68A" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <text x="200" y="21" fill="#FDE68A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">North Star Sightline</text>
+            <text x="180" y="160" text-anchor="middle" fill="#FEF3C7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Aligned Within 0.05 Degrees of True North</text>
+          </svg>`
+      },
+      {
+        id: 'wildlife',
+        label: 'Desert Ecology',
+        accentBg: 'bg-emerald-800',
+        tagBg: 'bg-emerald-100 text-emerald-950 border-emerald-800',
+        title: 'How Do Desert Plants Store Rain?',
+        caption: 'Spongy Stems & Waxy Skin',
+        fact: 'Desert succulents and ghaf trees survive long dry seasons using deep taproots that reach underground water and thick waxy coatings that lock moisture inside.',
+        question: 'Why do desert plants have thick, waxy outer skins?',
+        options: ['To stop water from evaporating', 'To attract winter snow'],
+        correctIndex: 0,
+        explanation: 'Right! A waxy cuticle acts like a natural water bottle cap under hot desert sun.',
+        iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 8a4 4 0 0 1 4-4h2v2a4 4 0 0 1-4 4h-2z"/></svg>`,
+        diagramSvg: `
+          <svg class="w-full h-full max-h-44" viewBox="0 0 360 170" role="img" aria-label="Cross section of desert plant roots reaching deep underground moisture">
+            <rect x="20" y="95" width="320" height="45" rx="6" fill="#78350F"/>
+            <path d="M180 95 L180 135 M180 110 L145 132 M180 115 L218 134" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="166" y="34" width="28" height="62" rx="14" fill="#10B981" stroke="#ECFDF5" stroke-width="2.5"/>
+            <path d="M166 64 Q142 64 142 46 Q142 36 152 36 Q160 36 160 50 L166 50" fill="#10B981" stroke="#ECFDF5" stroke-width="2"/>
+            <text x="180" y="160" text-anchor="middle" fill="#A7F3D0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Deep Taproots + Waxy Skin Prevent Water Loss</text>
+          </svg>`
+      },
+      {
+        id: 'body',
+        label: 'Human Body',
+        accentBg: 'bg-rose-800',
+        tagBg: 'bg-rose-100 text-rose-950 border-rose-800',
+        title: 'How Fast Does Your Heart Pump Blood?',
+        caption: 'Circulatory Superhighway',
+        fact: 'Your heart is a tireless muscle about the size of your clenched fist. Every single day, it beats around 100,000 times to deliver oxygen to every cell from your brain to your toes.',
+        question: 'Roughly how big is your heart?',
+        options: ['About the size of your clenched fist', 'As large as a basketball'],
+        correctIndex: 0,
+        explanation: 'You got it! Make a fist right now—that is the size of the engine powering your entire body.',
+        iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+        diagramSvg: `
+          <svg class="w-full h-full max-h-44" viewBox="0 0 360 170" role="img" aria-label="Diagram of heartbeat pulse wave and oxygen flow">
+            <polyline points="25,85 95,85 115,40 135,125 155,60 172,85 335,85" fill="none" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="135" cy="125" r="5" fill="#FDE68A"/>
+            <circle cx="115" cy="40" r="5" fill="#FDE68A"/>
+            <text x="180" y="158" text-anchor="middle" fill="#FECDD3" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">~100,000 Beats Every 24 Hours</text>
+          </svg>`
+      },
+      {
+        id: 'code',
+        label: 'Inventions & Code',
+        accentBg: 'bg-indigo-800',
+        tagBg: 'bg-indigo-100 text-indigo-950 border-indigo-800',
+        title: 'How Do Computers Count With Only 1s and 0s?',
+        caption: 'Binary Switch Logic',
+        fact: 'Inside every tablet and spacecraft are billions of microscopic switches. When a switch is ON, it represents 1; when it is OFF, it represents 0. Combining them encodes photos, music, and maps!',
+        question: 'What do the 1 and 0 in binary code represent?',
+        options: ['A tiny switch turned ON or OFF', 'The temperature of the screen'],
+        correctIndex: 0,
+        explanation: 'Awesome! Simple ON and OFF pulses combine at lightning speed to run entire programs.',
+        iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+        diagramSvg: `
+          <svg class="w-full h-full max-h-44" viewBox="0 0 360 170" role="img" aria-label="Diagram showing binary switches 1 ON and 0 OFF">
+            <rect x="55" y="42" width="100" height="72" rx="14" fill="#10B981" stroke="#ECFDF5" stroke-width="2.5"/>
+            <text x="105" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">1</text>
+            <text x="105" y="104" text-anchor="middle" fill="#ECFDF5" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">SWITCH ON</text>
+            <rect x="205" y="42" width="100" height="72" rx="14" fill="#334155" stroke="#94A3B8" stroke-width="2.5"/>
+            <text x="255" y="84" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">0</text>
+            <text x="255" y="104" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">SWITCH OFF</text>
+            <text x="180" y="158" text-anchor="middle" fill="#C7D2FE" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">8 Binary Bits = 1 Byte (256 Possible Patterns)</text>
+          </svg>`
+      }
+    ];
+
+    // --- 2. DATA: LIVE SANDBOX ENCYCLOPEDIA ENTRIES ---
+    const sandboxArticles = {
+      oryx: {
+        domain: 'Wildlife & Desert Ecology',
+        pronounce: 'Pronunciation: uh-RAY-bee-un OR-iks',
+        title: 'The Arabian Oryx: Master of the Dunes',
+        readAloudText: 'The Arabian Oryx: Master of the Dunes. In arid desert dunes where rain rarely falls, the Arabian Oryx survives using a heat-reflecting white coat, wide snowshoe-like hooves for soft sand, and an ability to sense distant rainfall kilometers away.',
+        hotspots: [
+          {
+            title: '1. Heat-Reflecting White Coat',
+            desc: 'Bright white fur bounces harsh desert sunlight away from the body during 45°C summer afternoons, while dark legs absorb warmth on chilly desert mornings.'
+          },
+          {
+            title: '2. Long Spear-Like Horns',
+            desc: 'Both male and female Arabian Oryx grow straight, ringed horns up to 75 centimeters long—used for defense and clearing thorny scrub.'
+          },
+          {
+            title: '3. Wide Sand-Walking Hooves',
+            desc: 'Broad, splayed hooves act like natural desert snowshoes, spreading weight so the oryx does not sink into loose sand dunes.'
+          }
+        ],
+        steps: {
+          why: {
+            heading: 'Why can an Arabian Oryx survive weeks without drinking water?',
+            body: 'In arid desert dunes where rain rarely falls, surface water disappears fast. The Arabian Oryx evolved to harvest moisture directly from desert grasses, roots, and early-morning dew drops on leaves.'
+          },
+          how: {
+            heading: 'How does its body save every single drop of moisture?',
+            body: 'During the hottest hours, an oryx rests in shallow scrapes dug under desert trees. It can even allow its body temperature to rise slightly during the day so it does not waste water sweating, then cools off under the night sky.'
+          },
+          try: {
+            heading: 'Try This Observation Exercise!',
+            body: 'Look closely at animals or birds in your neighborhood today. Notice how their colors, feet, or beaks match the ground and weather where they live!'
+          }
+        },
+        questTitle: 'The Sunlight & Color Heat Test',
+        questDesc: 'Place one white sheet of paper and one dark sheet of paper in direct sunlight for 5 minutes. Touch both sheets gently—which stayed cooler, and how does that help the Arabian Oryx?',
+        diagramSvg: `
+          <svg class="w-full h-56 sm:h-64" viewBox="0 0 420 230" role="img" aria-label="Interactive diagram of the Arabian Oryx with 3 clickable hotspots">
+            <!-- Desert Sky & Dunes -->
+            <circle cx="360" cy="42" r="22" fill="#FDE047" opacity="0.9"/>
+            <path d="M0 175 Q120 148 240 172 T420 165 L420 230 L0 230 Z" fill="#D97706"/>
+            <path d="M0 190 Q160 175 420 195 L420 230 L0 230 Z" fill="#B45309"/>
+            <!-- Stylized Geometric Arabian Oryx -->
+            <!-- Legs -->
+            <line x1="165" y1="145" x2="158" y2="195" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="185" y1="145" x2="188" y2="195" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+            <line x1="255" y1="145" x2="250" y2="195" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="275" y1="145" x2="282" y2="195" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+            <!-- White Body -->
+            <rect x="150" y="96" width="140" height="54" rx="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+            <!-- Neck & Head -->
+            <polygon points="152,115 122,74 148,68 175,104" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+            <ellipse cx="122" cy="76" rx="18" ry="12" transform="rotate(-18 122 76)" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+            <!-- Horns -->
+            <line x1="132" y1="66" x2="178" y2="18" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+            <line x1="126" y1="64" x2="166" y2="16" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Clickable Pin 1: White Coat -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="0" tabindex="0" role="button" aria-label="Pin 1: Heat-Reflecting White Coat">
+              <circle cx="222" cy="120" r="18" fill="#1D4ED8" opacity="0.35" class="hotspot-ring"/>
+              <circle cx="222" cy="120" r="13" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="222" y="125" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">1</text>
+            </g>
+            <!-- Clickable Pin 2: Horns -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="1" tabindex="0" role="button" aria-label="Pin 2: Long Spear-Like Horns">
+              <circle cx="158" cy="36" r="18" fill="#BE123C" opacity="0.35" class="hotspot-ring"/>
+              <circle cx="158" cy="36" r="13" fill="#BE123C" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="158" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">2</text>
+            </g>
+            <!-- Clickable Pin 3: Hooves -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="2" tabindex="0" role="button" aria-label="Pin 3: Wide Sand-Walking Hooves">
+              <circle cx="282" cy="192" r="18" fill="#047857" opacity="0.35" class="hotspot-ring"/>
+              <circle cx="282" cy="192" r="13" fill="#047857" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="282" y="197" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">3</text>
+            </g>
+          </svg>`
+      },
+      rocket: {
+        domain: 'Space & Aerospace Engineering',
+        pronounce: 'Pronunciation: es-KAYP vuh-LOS-uh-tee',
+        title: 'How Rockets Escape Earth’s Gravity',
+        readAloudText: 'How Rockets Escape Earths Gravity. To break free from Earths gravitational pull, a rocket pushes hot exhaust gases downward at tremendous speed, creating an equal and opposite upward thrust.',
+        hotspots: [
+          {
+            title: '1. Payload Fairing (Nose Cone)',
+            desc: 'The pointed aerodynamic tip slices cleanly through thick lower air and shields satellites or crew capsules from wind friction.'
+          },
+          {
+            title: '2. Pressurized Fuel & Oxidizer Tanks',
+            desc: 'Because space has no air, rockets carry both liquid fuel and their own oxygen supply to burn engines high above the atmosphere.'
+          },
+          {
+            title: '3. Exhaust Nozzle & Action-Reaction Thrust',
+            desc: 'Super-heated gas blasts downward through a bell-shaped nozzle, pushing the rocket upward (Newton’s Third Law of Motion).'
+          }
+        ],
+        steps: {
+          why: {
+            heading: 'Why does a rocket need so much speed just to stay in orbit?',
+            body: 'Earth’s gravity pulls everything downward. To orbit Earth instead of falling back, a spacecraft must travel sideways at roughly 28,000 kilometers per hour—so fast that as it falls, Earth curves away beneath it!'
+          },
+          how: {
+            heading: 'How do multi-stage rockets shed weight mid-flight?',
+            body: 'Once the giant lower fuel tank runs empty, carrying heavy empty metal wastes energy. The rocket detaches its first stage safely and ignites a lighter upper engine to reach full orbital speed.'
+          },
+          try: {
+            heading: 'Try Balloon Rocket Thrust!',
+            body: 'Blow up a long balloon and let it go without tying a knot. Watch how air rushing out the back pushes the balloon forward across the room!'
+          }
+        },
+        questTitle: 'Build a String-Track Balloon Rocket',
+        questDesc: 'Thread a drinking straw onto a 3-meter piece of string tied between two chairs. Tape an inflated balloon to the straw, release the neck, and measure how far your thrust carries it!',
+        diagramSvg: `
+          <svg class="w-full h-56 sm:h-64" viewBox="0 0 420 230" role="img" aria-label="Interactive diagram of a multi-stage rocket with 3 clickable hotspots">
+            <circle cx="55" cy="40" r="2" fill="#FDE68A"/><circle cx="355" cy="55" r="2.5" fill="#BAE6FD"/>
+            <circle cx="320" cy="175" r="2" fill="#FFFFFF"/><circle cx="80" cy="180" r="2" fill="#FDE68A"/>
+            <!-- Rocket Body Horizontal -->
+            <polygon points="335,115 275,85 275,145" fill="#BE123C" stroke="#FFFFFF" stroke-width="2.5"/>
+            <rect x="135" y="85" width="140" height="60" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+            <rect x="195" y="85" width="18" height="60" fill="#1D4ED8"/>
+            <!-- Fins -->
+            <polygon points="135,85 110,62 155,85" fill="#BE123C" stroke="#FFFFFF" stroke-width="2"/>
+            <polygon points="135,145 110,168 155,145" fill="#BE123C" stroke="#FFFFFF" stroke-width="2"/>
+            <!-- Exhaust Flame -->
+            <polygon points="135,95 65,115 135,135" fill="#F59E0B"/>
+            <polygon points="135,103 92,115 135,127" fill="#FEF08A"/>
+            <!-- Pin 1: Nose Cone -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="0" tabindex="0" role="button" aria-label="Pin 1: Payload Fairing Nose Cone">
+              <circle cx="298" cy="115" r="18" fill="#1D4ED8" opacity="0.4" class="hotspot-ring"/>
+              <circle cx="298" cy="115" r="13" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="298" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">1</text>
+            </g>
+            <!-- Pin 2: Fuel Tanks -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="1" tabindex="0" role="button" aria-label="Pin 2: Fuel and Oxidizer Tanks">
+              <circle cx="204" cy="115" r="18" fill="#047857" opacity="0.4" class="hotspot-ring"/>
+              <circle cx="204" cy="115" r="13" fill="#047857" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="204" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">2</text>
+            </g>
+            <!-- Pin 3: Thrust Exhaust -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="2" tabindex="0" role="button" aria-label="Pin 3: Exhaust Thrust">
+              <circle cx="115" cy="115" r="18" fill="#B45309" opacity="0.4" class="hotspot-ring"/>
+              <circle cx="115" cy="115" r="13" fill="#B45309" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="115" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">3</text>
+            </g>
+          </svg>`
+      },
+      ocean: {
+        domain: 'Marine Biology & Light Physics',
+        pronounce: 'Pronunciation: BY-oh-loo-muh-NES-uhns',
+        title: 'Bioluminescence in the Deep Sea',
+        readAloudText: 'Bioluminescence in the Deep Sea. Below 200 meters, sunlight fades into total darkness. Over 75 percent of deep-sea creatures create their own living blue-green glow through a natural chemical reaction.',
+        hotspots: [
+          {
+            title: '1. Light-Producing Photophores',
+            desc: 'Special organs mix a molecule called luciferin with oxygen to create cool light without burning heat.'
+          },
+          {
+            title: '2. Why Blue-Green Wavelengths?',
+            desc: 'Blue-green light travels farthest through dark ocean water, making it the ideal color for signaling or startling predators.'
+          },
+          {
+            title: '3. Counter-Illumination Camouflage',
+            desc: 'Many deep-sea fish glow faintly on their bellies to match faint light from above, hiding their silhouette from predators below.'
+          }
+        ],
+        steps: {
+          why: {
+            heading: 'Why do deep-sea animals make their own light?',
+            body: 'In the midnight zone where zero sunlight reaches, living light helps creatures find food, warn off predators with a sudden flash, and recognize others of their own species.'
+          },
+          how: {
+            heading: 'How can a living creature glow without getting hot?',
+            body: 'Unlike an old light bulb that wastes energy as heat, bioluminescence is nearly 100% cold light—powered by a gentle enzyme reaction inside specialized cells.'
+          },
+          try: {
+            heading: 'Try a Dark-Room Shadow & Glow Test!',
+            body: 'Shine a flashlight through colored translucent plastic or a glass of water in a dim room to see which colors travel brightest across the wall.'
+          }
+        },
+        questTitle: 'Midnight Zone Light-Beam Experiment',
+        questDesc: 'In a dim room, shine a flashlight through a clear glass of water, then add a drop of milk to mimic ocean particles. Notice how blue vs. warm light scatters across the water!',
+        diagramSvg: `
+          <svg class="w-full h-56 sm:h-64" viewBox="0 0 420 230" role="img" aria-label="Interactive diagram of a bioluminescent deep sea jellyfish with 3 hotspots">
+            <!-- Deep Water Bubbles -->
+            <circle cx="70" cy="50" r="4" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="340" cy="70" r="6" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="310" cy="170" r="3.5" fill="none" stroke="#34D399" stroke-width="1.5"/>
+            <!-- Bioluminescent Jellyfish -->
+            <path d="M135 110 C135 52 285 52 285 110 Z" fill="#0D9488" stroke="#5EEAD4" stroke-width="3"/>
+            <path d="M155 108 C155 70 265 70 265 108 Z" fill="#2DD4BF" opacity="0.5"/>
+            <!-- Glowing Tentacles -->
+            <path d="M160 110 Q145 155 165 198" fill="none" stroke="#5EEAD4" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M192 110 Q205 160 188 205" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M228 110 Q215 160 232 205" fill="none" stroke="#5EEAD4" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M260 110 Q275 155 255 198" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Pin 1: Photophores -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="0" tabindex="0" role="button" aria-label="Pin 1: Light-Producing Photophores">
+              <circle cx="210" cy="76" r="18" fill="#1D4ED8" opacity="0.45" class="hotspot-ring"/>
+              <circle cx="210" cy="76" r="13" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="210" y="81" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">1</text>
+            </g>
+            <!-- Pin 2: Blue-Green Wavelength -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="1" tabindex="0" role="button" aria-label="Pin 2: Blue-Green Wavelengths">
+              <circle cx="268" cy="100" r="18" fill="#BE123C" opacity="0.45" class="hotspot-ring"/>
+              <circle cx="268" cy="100" r="13" fill="#BE123C" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="268" y="105" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">2</text>
+            </g>
+            <!-- Pin 3: Counter-Illumination -->
+            <g class="diagram-pin cursor-pointer" data-pin-index="2" tabindex="0" role="button" aria-label="Pin 3: Counter-Illumination Camouflage">
+              <circle cx="190" cy="164" r="18" fill="#047857" opacity="0.45" class="hotspot-ring"/>
+              <circle cx="190" cy="164" r="13" fill="#047857" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="190" y="169" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">3</text>
+            </g>
+          </svg>`
+      }
+    };
+
+    // --- 3. DATA: AGE-BAND EXPLORER ---
+    const ageBandsData = {
+      '6-8': {
+        badge: 'Early Explorers (Ages 6–8)',
+        readingLevel: 'Short sentences • Full audio narration • Sensory observation',
+        heading: 'Sample Passage: How Do Clouds Hold Rain?',
+        quote: '“A cloud looks like a fluffy pillow, but it is really made of millions of tiny water droplets floating in cool air. When those tiny drops bump together and grow heavy, gravity pulls them down as rain!”',
+        features: [
+          'Sentence-by-sentence read-aloud highlighting for emerging readers',
+          'Large 2-to-3 pin visual diagrams with clear cause-and-effect labels',
+          '10-minute home & backyard sensory discovery missions'
+        ]
+      },
+      '9-10': {
+        badge: 'Junior Investigators (Ages 9–10)',
+        readingLevel: 'Multi-step systems • Vocabulary helpers • Hands-on experiments',
+        heading: 'Sample Passage: Condensation & The Water Cycle Engine',
+        quote: '“Warm air rising from oceans and land carries invisible water vapor high into the cooler atmosphere. As the vapor cools, it condenses around microscopic dust specks to form cloud droplets—and eventually precipitation.”',
+        features: [
+          'Interactive tap-to-pronounce science glossary built right into articles',
+          'Compare-and-contrast diagrams showing scale, speed, and habitats',
+          'Structured household science experiments using everyday materials'
+        ]
+      },
+      '11-12': {
+        badge: 'Young Systems Thinkers (Ages 11–12)',
+        readingLevel: 'Deep mechanics • Real data • Design & engineering challenges',
+        heading: 'Sample Passage: Atmospheric Pressure & Storm Formation',
+        quote: '“When warm, moisture-rich air rises rapidly into a low-pressure zone, adiabatic cooling triggers rapid condensation—releasing latent heat that powers towering cumulonimbus cloud systems.”',
+        features: [
+          'Cross-disciplinary links connecting physics, ecology, and engineering',
+          'Interactive variable sliders and real-world measurement benchmarks',
+          'Open-ended build & field-observation challenges with no single right answer'
+        ]
+      }
+    };
+
+    // --- 4. DATA: CURIOSITY STARTER CARD GENERATOR ---
+    const starterCardsMatrix = {
+      space: {
+        indoors: {
+          title: 'Shadow Clock & Earth’s Spin',
+          fact: 'Even though we cannot feel Earth moving, our planet spins all the way around once every 24 hours—making shadows stretch and swing across the floor!',
+          mission: 'Place a tall cup or toy near a sunny window. Mark the tip of its shadow with a coin or sticky note. Return in 20 minutes and measure how far Earth’s spin moved the shadow.'
+        },
+        park: {
+          title: 'Scale Model of the Sun & Earth',
+          fact: 'Over one million Earths could fit inside the Sun! Because the Sun is 150 million kilometers away, its light takes 8 minutes and 20 seconds to reach your eyes.',
+          mission: 'Place a football on the grass to represent the Sun, then walk 25 big steps away holding a tiny pebble or seed as Earth. Look back to see how vast space really is!'
+        },
+        night: {
+          title: 'Tracking the Moon’s Crater Shadows',
+          fact: 'The dark patches on the Moon are ancient plains of cooled volcanic rock called “maria,” while bright rings are impact craters carved billions of years ago.',
+          mission: 'Look up at the Moon tonight and sketch its bright and dark shapes on paper. Check again in 3 nights—how has the line between light and shadow shifted?'
+        }
+      },
+      desert: {
+        indoors: {
+          title: 'The Leaf Moisture Trap',
+          fact: 'Plants pull water up through their roots and release invisible water vapor through tiny pores in their leaves—a process called transpiration.',
+          mission: 'Place a clear dry cup over a small potted plant leaf near a window for 30 minutes. Check the inside of the cup for tiny water droplets!'
+        },
+        park: {
+          title: 'Micro-Habitat Safari Under One Tree',
+          fact: 'A single desert or park tree creates its own cooler micro-climate—lowering ground temperature by several degrees and sheltering insects, birds, and roots.',
+          mission: 'Compare the soil and breeze directly under a shaded tree versus 5 steps out in the open sun. Count how many different insects or leaves you spot in each zone.'
+        },
+        night: {
+          title: 'Nocturnal Desert Navigators',
+          fact: 'Many desert creatures—from sand cats to desert hedgehogs—sleep through hot afternoons and wake up after sunset when the air cools down.',
+          mission: 'Step outside after dusk and listen quietly for 60 seconds with your eyes closed. How many different night sounds (birds, crickets, wind) can you map by direction?'
+        }
+      },
+      engineering: {
+        indoors: {
+          title: 'The Power of Triangle Trusses',
+          fact: 'Squares can wobble and fold sideways under weight, but a triangle locks all three sides in place—which is why bridges and cranes are built from triangles.',
+          mission: 'Fold two sheets of paper—one into a flat bridge and one into an accordion zig-zag of triangles—between two books. Test how many coins each bridge holds!'
+        },
+        park: {
+          title: 'Levers & Fulcrums in Action',
+          fact: 'A seesaw is a classic first-class lever: moving farther from the center pivot point (the fulcrum) multiplies your lifting force.',
+          mission: 'Find a seesaw or balance beam at the park. Test how sitting closer to the center versus near the edge changes how easy it is to lift a partner.'
+        },
+        night: {
+          title: 'How Streetlights & Lenses Focus Beams',
+          fact: 'Modern lenses and curved reflectors bend scattered light rays into focused beams so streets stay bright without wasting electricity into the sky.',
+          mission: 'Hold a clear glass of water over a piece of paper under a lamp at night. Tilt the glass slightly to see how curved water bends light into bright focal lines.'
+        }
+      },
+      ocean: {
+        indoors: {
+          title: 'Why Ice Floats on Top of Oceans',
+          fact: 'Unlike almost every other liquid, water expands when it freezes into ice—making it less dense than liquid water so sea ice floats and insulates marine life below.',
+          mission: 'Drop an ice cube into a glass of tap water, then drop another into a glass of heavily salted water. Compare how high each ice cube floats!'
+        },
+        park: {
+          title: 'Surface Tension Water Striders',
+          fact: 'Water molecules cling tightly to each other at the surface, creating an invisible elastic skin strong enough for lightweight insects to walk across.',
+          mission: 'Find a puddle, fountain, or bowl of water outdoors. Gently float a dry leaf or paperclip flat on top and observe how the water bends beneath it.'
+        },
+        night: {
+          title: 'How the Moon Pulls Ocean Tides',
+          fact: 'Even from 384,000 kilometers away, the Moon’s gravity pulls gently on Earth’s oceans, creating two high tides and two low tides every day.',
+          mission: 'Look at the Moon tonight and imagine an invisible gravitational tether stretching between the Moon and Earth’s oceans!'
+        }
+      }
+    };
+
+    // --- STATE ---
+    let currentRealmId = 'space';
+    let currentArticleKey = 'oryx';
+    let currentPinIndex = 0;
+    let currentLadderStep = 'why';
+    let isSpeaking = false;
+
+    // --- INITIALIZE CURIOSITY COMPASS ---
+    function renderRealmButtons() {
+      const grid = document.getElementById('realm-buttons-grid');
+      grid.innerHTML = '';
+
+      realmsData.forEach(realm => {
+        const isSelected = realm.id === currentRealmId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.className = isSelected
+          ? 'min-h-[52px] px-3.5 py-2.5 rounded-2xl border-2 border-slate-950 bg-slate-950 text-white font-display font-bold text-sm flex items-center gap-2.5 text-left shadow-[0_3px_0_#1D4ED8] transition-all'
+          : 'min-h-[52px] px-3.5 py-2.5 rounded-2xl border-2 border-slate-900 bg-[#FAF8F5] hover:bg-amber-100 text-slate-950 font-display font-bold text-sm flex items-center gap-2.5 text-left transition-all';
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg ${isSelected ? 'bg-amber-300 text-slate-950' : 'bg-white border border-slate-300 text-slate-900'} flex items-center justify-center shrink-0">
+            ${realm.iconSvg.replace('w-7 h-7', 'w-4 h-4')}
+          </span>
+          <span class="leading-tight">${realm.label}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          currentRealmId = realm.id;
+          renderRealmButtons();
+          renderRealmPreview();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderRealmPreview() {
+      const realm = realmsData.find(r => r.id === currentRealmId);
+      if (!realm) return;
+
+      const tagEl = document.getElementById('realm-category-tag');
+      tagEl.textContent = realm.label;
+      tagEl.className = `inline-block px-3 py-1 rounded-lg font-bold text-xs uppercase tracking-wider mb-2 border ${realm.tagBg}`;
+
+      document.getElementById('realm-title').textContent = realm.title;
+      const iconBox = document.getElementById('realm-header-icon');
+      iconBox.className = `w-14 h-14 rounded-2xl ${realm.accentBg} text-white flex items-center justify-center shrink-0 border-2 border-slate-950`;
+      iconBox.innerHTML = realm.iconSvg;
+
+      document.getElementById('realm-diagram-caption').textContent = realm.caption;
+      document.getElementById('realm-svg-stage').innerHTML = realm.diagramSvg;
+      document.getElementById('realm-fact-text').textContent = realm.fact;
+      document.getElementById('realm-quiz-question').textContent = realm.question;
+
+      const optionsContainer = document.getElementById('realm-quiz-options');
+      const feedbackEl = document.getElementById('realm-quiz-feedback');
+      optionsContainer.innerHTML = '';
+      feedbackEl.classList.add('hidden');
+      feedbackEl.textContent = '';
+
+      realm.options.forEach((optText, idx) => {
+        const optBtn = document.createElement('button');
+        optBtn.type = 'button';
+        optBtn.textContent = optText;
+        optBtn.className = 'min-h-[48px] px-4 py-2.5 rounded-xl bg-white hover:bg-amber-100 text-slate-950 font-bold text-sm border-2 border-slate-900 text-left transition-colors';
+
+        optBtn.addEventListener('click', () => {
+          const isCorrect = idx === realm.correctIndex;
+          feedbackEl.classList.remove('hidden');
+          if (isCorrect) {
+            optBtn.className = 'min-h-[48px] px-4 py-2.5 rounded-xl bg-emerald-800 text-white font-bold text-sm border-2 border-slate-950 text-left';
+            feedbackEl.textContent = realm.explanation;
+            feedbackEl.className = 'mt-3 text-sm sm:text-base font-bold text-emerald-950 bg-emerald-100 p-3 rounded-xl border border-emerald-800';
+          } else {
+            optBtn.className = 'min-h-[48px] px-4 py-2.5 rounded-xl bg-rose-100 text-rose-950 font-bold text-sm border-2 border-rose-800 text-left';
+            feedbackEl.textContent = 'Not quite—check the visual diagram above and try the other answer!';
+            feedbackEl.className = 'mt-3 text-sm sm:text-base font-bold text-rose-950 bg-rose-100 p-3 rounded-xl border border-rose-800';
+          }
+        });
+
+        optionsContainer.appendChild(optBtn);
+      });
+    }
+
+    // --- INITIALIZE LIVE ENCYCLOPEDIA SANDBOX ---
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const btn = document.getElementById('btn-read-aloud');
+      btn.setAttribute('aria-pressed', 'false');
+      document.getElementById('read-aloud-label').textContent = 'Listen to Entry';
+      document.getElementById('soundwave-bars').classList.remove('speaking');
+    }
+
+    function renderSandboxArticle() {
+      stopSpeech();
+      const article = sandboxArticles[currentArticleKey];
+      if (!article) return;
+
+      document.getElementById('sandbox-domain').textContent = article.domain;
+      document.getElementById('sandbox-pronounce').textContent = article.pronounce;
+      document.getElementById('sandbox-title').textContent = article.title;
+      document.getElementById('sandbox-diagram-container').innerHTML = article.diagramSvg;
+      document.getElementById('offline-quest-title').textContent = article.questTitle;
+      document.getElementById('offline-quest-desc').textContent = article.questDesc;
+
+      // Reset mission button
+      const questBtn = document.getElementById('btn-accept-quest');
+      questBtn.className = 'min-h-[48px] px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-sm border-2 border-slate-950 inline-flex items-center gap-2 transition-colors';
+      document.getElementById('accept-quest-label').textContent = 'Mark Mission Ready for Today';
+
+      // Bind SVG diagram hotspot clicks & keyboard Enter/Space
+      document.querySelectorAll('.diagram-pin').forEach(pinEl => {
+        const pinIdx = Number(pinEl.dataset.pinIndex);
+        pinEl.addEventListener('click', () => selectHotspot(pinIdx));
+        pinEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectHotspot(pinIdx);
+          }
+        });
+      });
+
+      selectHotspot(0);
+      selectLadderStep('why');
+    }
+
+    function selectHotspot(index) {
+      currentPinIndex = index;
+      const article = sandboxArticles[currentArticleKey];
+      const spot = article.hotspots[index];
+      if (!spot) return;
+
+      document.getElementById('hotspot-badge').textContent = `Pin ${index + 1} of 3`;
+      document.getElementById('hotspot-title').textContent = spot.title;
+      document.getElementById('hotspot-desc').textContent = spot.desc;
+
+      document.querySelectorAll('.pin-selector-btn').forEach(btn => {
+        const btnIdx = Number(btn.dataset.pin);
+        if (btnIdx === index) {
+          btn.className = 'pin-selector-btn min-w-[40px] min-h-[40px] rounded-lg font-display font-extrabold text-sm border-2 border-slate-900 bg-blue-700 text-white';
+        } else {
+          btn.className = 'pin-selector-btn min-w-[40px] min-h-[40px] rounded-lg font-display font-extrabold text-sm border-2 border-slate-900 bg-white text-slate-950 hover:bg-amber-100';
+        }
+      });
+    }
+
+    function selectLadderStep(stepKey) {
+      currentLadderStep = stepKey;
+      const article = sandboxArticles[currentArticleKey];
+      const stepData = article.steps[stepKey];
+      if (!stepData) return;
+
+      document.getElementById('ladder-step-heading').textContent = stepData.heading;
+      document.getElementById('ladder-step-body').textContent = stepData.body;
+
+      document.querySelectorAll('.ladder-tab').forEach(tab => {
+        const isSelected = tab.dataset.step === stepKey;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.className = isSelected
+          ? 'ladder-tab min-h-[48px] px-3 py-2 rounded-xl font-display font-extrabold text-sm sm:text-base border-2 border-slate-950 bg-blue-700 text-white transition-colors'
+          : 'ladder-tab min-h-[48px] px-3 py-2 rounded-xl font-display font-extrabold text-sm sm:text-base border-2 border-slate-900 bg-slate-100 text-slate-950 hover:bg-amber-100 transition-colors';
+      });
+    }
+
+    // --- INITIALIZE AGE-BAND SELECTOR ---
+    function selectAgeBand(ageKey) {
+      const data = ageBandsData[ageKey];
+      if (!data) return;
+
+      document.getElementById('age-badge').textContent = data.badge;
+      document.getElementById('age-reading-level').textContent = data.readingLevel;
+      document.getElementById('age-sample-heading').textContent = data.heading;
+      document.getElementById('age-sample-quote').textContent = data.quote;
+
+      const listEl = document.getElementById('age-features-list');
+      listEl.innerHTML = '';
+      data.features.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `
+          <svg class="w-5 h-5 text-emerald-800 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>${item}</span>
+        `;
+        listEl.appendChild(li);
+      });
+
+      document.querySelectorAll('.age-tab').forEach(tab => {
+        const isSelected = tab.dataset.age === ageKey;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.className = isSelected
+          ? 'age-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-extrabold text-base border-2 border-slate-950 bg-blue-700 text-white shadow-[0_3px_0_#0F172A]'
+          : 'age-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-extrabold text-base border-2 border-slate-900 bg-[#FAF8F5] text-slate-950 hover:bg-amber-100';
+      });
+    }
+
+    // --- ACTIVE VS PASSIVE COMPARISON TOGGLE ---
+    function setComparisonMode(mode) {
+      const btnActive = document.getElementById('btn-compare-active');
+      const btnPassive = document.getElementById('btn-compare-passive');
+
+      if (mode === 'active') {
+        btnActive.setAttribute('aria-pressed', 'true');
+        btnActive.className = 'min-h-[48px] px-5 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base bg-emerald-800 text-white transition-colors';
+        btnPassive.setAttribute('aria-pressed', 'false');
+        btnPassive.className = 'min-h-[48px] px-5 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-100 transition-colors';
+
+        document.getElementById('comp-step1-badge').textContent = 'Step 1 • Spark';
+        document.getElementById('comp-step1-title').textContent = 'Child-Led Questioning';
+        document.getElementById('comp-step1-desc').textContent = 'Kids follow their own interests across science, nature, and engineering instead of being pushed down an algorithmic autoplay queue.';
+
+        document.getElementById('comp-step2-badge').textContent = 'Step 2 • Explore';
+        document.getElementById('comp-step2-title').textContent = 'Visual Systems Thinking';
+        document.getElementById('comp-step2-desc').textContent = 'Interactive diagrams show how parts work together—building genuine mental models rather than memorizing multiple-choice trivia for points.';
+
+        document.getElementById('comp-step3-badge').textContent = 'Step 3 • Real World';
+        document.getElementById('comp-step3-title').textContent = 'Natural Screen-Off Transition';
+        document.getElementById('comp-step3-desc').textContent = 'Every entry concludes with an indoor or outdoor hands-on mission—giving kids a concrete reason to put the tablet down and explore.';
+
+        const banner = document.getElementById('comp-metric-banner');
+        banner.className = 'mt-6 rounded-2xl bg-emerald-900 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4';
+        document.getElementById('comp-metric-text').textContent = 'Outcome: Intrinsic motivation that lasts—without daily screen-time battles.';
+        document.getElementById('comp-metric-tag').textContent = '15–25 Min Intentional Sessions';
+      } else {
+        btnPassive.setAttribute('aria-pressed', 'true');
+        btnPassive.className = 'min-h-[48px] px-5 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base bg-rose-800 text-white transition-colors';
+        btnActive.setAttribute('aria-pressed', 'false');
+        btnActive.className = 'min-h-[48px] px-5 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base text-slate-900 hover:bg-slate-100 transition-colors';
+
+        document.getElementById('comp-step1-badge').textContent = 'Habit 1 • Autoplay';
+        document.getElementById('comp-step1-title').textContent = 'Algorithmic Feed Loops';
+        document.getElementById('comp-step1-desc').textContent = 'Rapid-fire clips feed constant novelty hits, training young minds to expect instant stimulation instead of deep focus.';
+
+        document.getElementById('comp-step2-badge').textContent = 'Habit 2 • Extrinsic';
+        document.getElementById('comp-step2-title').textContent = 'Shallow Sticker & Streak Traps';
+        document.getElementById('comp-step2-desc').textContent = 'Kids rush through tasks just to unlock virtual badges or more screen minutes—losing interest the moment rewards stop.';
+
+        document.getElementById('comp-step3-badge').textContent = 'Habit 3 • Friction';
+        document.getElementById('comp-step3-title').textContent = 'Abrupt Time-Out Arguments';
+        document.getElementById('comp-step3-desc').textContent = 'Because passive apps have no natural stopping point, turning off the screen feels like punishment rather than a launchpad for play.';
+
+        const banner = document.getElementById('comp-metric-banner');
+        banner.className = 'mt-6 rounded-2xl bg-rose-950 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4';
+        document.getElementById('comp-metric-text').textContent = 'Result: High screen fatigue, lower physical movement, and daily parental friction.';
+        document.getElementById('comp-metric-tag').textContent = 'Passive Consumption';
+      }
+    }
+
+    // --- CURIOSITY STARTER CARD GENERATOR ---
+    function updateGeneratedCard() {
+      const interest = document.getElementById('select-interest').value;
+      const env = document.getElementById('select-environment').value;
+      const cardData = starterCardsMatrix[interest][env];
+
+      const interestLabel = document.getElementById('select-interest').selectedOptions[0].text;
+      const envLabel = document.getElementById('select-environment').selectedOptions[0].text;
+
+      document.getElementById('generated-card-meta').textContent = `${interestLabel} • ${envLabel}`;
+      document.getElementById('generated-card-title').textContent = cardData.title;
+      document.getElementById('generated-card-fact').textContent = cardData.fact;
+      document.getElementById('generated-card-mission').textContent = cardData.mission;
+    }
+
+    // --- WIRE UP ALL INTERACTIONS ON DOM LOAD ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRealmButtons();
+      renderRealmPreview();
+      renderSandboxArticle();
+      selectAgeBand('6-8');
+
+      // Accessibility Toggles
+      document.getElementById('btn-toggle-text').addEventListener('click', function () {
+        const active = document.body.classList.toggle('large-text');
+        this.setAttribute('aria-pressed', active ? 'true' : 'false');
+        this.classList.toggle('bg-amber-300', active);
+        this.classList.toggle('bg-white', !active);
+      });
+
+      document.getElementById('btn-toggle-contrast').addEventListener('click', function () {
+        const active = document.body.classList.toggle('high-contrast');
+        this.setAttribute('aria-pressed', active ? 'true' : 'false');
+        this.classList.toggle('bg-amber-300', active);
+        this.classList.toggle('bg-white', !active);
+      });
+
+      // Sandbox Article Tabs
+      document.querySelectorAll('.article-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentArticleKey = tab.dataset.article;
+          document.querySelectorAll('.article-tab').forEach(t => {
+            const isSel = t.dataset.article === currentArticleKey;
+            t.setAttribute('aria-selected', isSel ? 'true' : 'false');
+            t.className = isSel
+              ? 'article-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-bold text-base border-2 border-slate-950 bg-slate-950 text-white shadow-[0_3px_0_#1D4ED8] flex items-center gap-2.5 transition-all'
+              : 'article-tab min-h-[52px] px-5 py-3 rounded-2xl font-display font-bold text-base border-2 border-slate-900 bg-[#FAF8F5] hover:bg-amber-100 text-slate-950 flex items-center gap-2.5 transition-all';
+          });
+          renderSandboxArticle();
+        });
+      });
+
+      // Sandbox Pin Number Buttons
+      document.querySelectorAll('.pin-selector-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectHotspot(Number(btn.dataset.pin)));
+      });
+
+      // Curiosity Ladder Tabs
+      document.querySelectorAll('.ladder-tab').forEach(tab => {
+        tab.addEventListener('click', () => selectLadderStep(tab.dataset.step));
+      });
+
+      // Accept Offline Quest Button
+      document.getElementById('btn-accept-quest').addEventListener('click', function () {
+        this.className = 'min-h-[48px] px-4 py-2.5 rounded-xl bg-slate-950 text-amber-300 font-display font-bold text-sm border-2 border-slate-950 inline-flex items-center gap-2 transition-colors';
+        document.getElementById('accept-quest-label').textContent = 'Mission Added to Your Family Adventure!';
+      });
+
+      // Read-Aloud Web Speech API
+      document.getElementById('btn-read-aloud').addEventListener('click', function () {
+        if (!('speechSynthesis' in window)) {
+          document.getElementById('read-aloud-label').textContent = 'Audio Ready in Browser';
+          return;
+        }
+        if (isSpeaking) {
+          stopSpeech();
+          return;
+        }
+        const article = sandboxArticles[currentArticleKey];
+        const utterance = new SpeechSynthesisUtterance(article.readAloudText);
+        utterance.rate = 0.94;
+        utterance.pitch = 1.05;
+        utterance.onend = () => stopSpeech();
+        utterance.onerror = () => stopSpeech();
+
+        isSpeaking = true;
+        this.setAttribute('aria-pressed', 'true');
+        document.getElementById('read-aloud-label').textContent = 'Stop Reading';
+        document.getElementById('soundwave-bars').classList.add('speaking');
+        window.speechSynthesis.speak(utterance);
+      });
+
+      // Active vs Passive Toggle
+      document.getElementById('btn-compare-active').addEventListener('click', () => setComparisonMode('active'));
+      document.getElementById('btn-compare-passive').addEventListener('click', () => setComparisonMode('passive'));
+
+      // Age Band Tabs
+      document.querySelectorAll('.age-tab').forEach(tab => {
+        tab.addEventListener('click', () => selectAgeBand(tab.dataset.age));
+      });
+
+      // Modal Controls
+      const modal = document.getElementById('card-generator-modal');
+      const openModal = () => {
+        updateGeneratedCard();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('select-interest').focus();
+      };
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('btn-open-card-modal-top').addEventListener('click', openModal);
+      document.getElementById('btn-open-card-modal-bottom').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      document.getElementById('select-interest').addEventListener('change', updateGeneratedCard);
+      document.getElementById('select-environment').addEventListener('change', updateGeneratedCard);
+
+      // Copy Card Text (using textarea + execCommand fallback for iframe compatibility)
+      document.getElementById('btn-copy-card').addEventListener('click', () => {
+        const title = document.getElementById('generated-card-title').textContent;
+        const fact = document.getElementById('generated-card-fact').textContent;
+        const mission = document.getElementById('generated-card-mission').textContent;
+        const fullText = `WonderPedia Field Card: ${title}\n\nDid You Know?\n${fact}\n\nOffline Mission:\n${mission}`;
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = fullText;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        const label = document.getElementById('copy-card-label');
+        label.textContent = 'Copied to Clipboard!';
+        setTimeout(() => { label.textContent = 'Copy Mission Text'; }, 2000);
+      });
+
+      // Print Card
+      document.getElementById('btn-print-card').addEventListener('click', () => {
+        window.print();
+      });
+    });
+  </script>
+</body>
+</html>
